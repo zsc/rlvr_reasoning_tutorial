@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>Chapter 12｜推理能力蒸馏：把“会想”变成“更快更稳地会想”</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">RLVR 与 Reasoning Model 中文 Markdown 教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 1｜导论：从“预测下一个词”到“探索真理的路径”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 2｜CoT 与 Test-time Compute：思考更长就一定更强吗？</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 3｜RLVR 基础：可验证奖励如何“逼出”推理能力</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 4｜代表性推理模型与方法谱系：o1、DeepSeek-R1、Seed1.5-Thinking…</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 5｜评测与基准全景：从数学到 Agent，从 BrowseComp 到 SWE-bench</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 6｜数学推理专题：从题型到验证，从“会算”到“会证明”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 7｜代码推理专题：静态检查、编译、远程执行与 SWE-bench 工作流</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 8｜Tool Calling：从函数调用到可靠 Agent 的工具协议</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 9｜视觉推理：Seed1.5-VL 与多模态“看懂再推理”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 10｜Web Search 与文档 RAG：边想边搜、证据组织与引用</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 11｜DeepResearch：长程研究型 Agent</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 12｜推理能力蒸馏：把“会想”变成“更快更稳地会想”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 13｜RL 友好环境构建：把任务做成“可学、可验、可复现”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 14｜失败模式与安全：过度思考、幻觉、奖励黑客与检索注入</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 15｜课程项目：从 Bench 复现到系统搭建</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 16｜附录：术语详解、Benchmarks 实战指南、思维模板库与资源导航</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="chapter-12">Chapter 12｜推理能力蒸馏：把“会想”变成“更快更稳地会想”</h1>
+<blockquote>
+<p><strong>本章目标</strong>：深入理解推理模型蒸馏（Reasoning Distillation）的本质——这不仅仅是模型压缩，更是一种将<strong>搜索（Search）转化为直觉（Intuition）</strong>的过程。本章将详解如何构建从 Teacher 到 Student 的高保真数据流水线，剖析 DeepSeek-R1 等前沿工作中的“RL-SFT 闭环”，并掌握处理“伪推理”、“过度啰嗦”和“逻辑坍缩”三大难题的工程策略。</p>
+</blockquote>
+<hr />
+<h2 id="121">12.1 引言：为什么我们需要蒸馏？</h2>
+<p>在 RLVR 和 Test-time Compute 的加持下，我们已经拥有了像 OpenAI o1 或 DeepSeek-R1 这样强大的 Teacher 模型。它们通过漫长的“思维链（CoT）”在巨大的搜索空间中寻找答案。然而，这种“System 2”式的慢思考在实际落地时面临<strong>不可能三角</strong>：</p>
+<ol>
+<li><strong>极高的推理成本</strong>：一个复杂数学题可能消耗 5,000+ tokens 的思考过程，API 成本是普通模型的几十倍。</li>
+<li><strong>不可接受的延迟</strong>：用户无法容忍每次点击都要等待 30-60 秒。</li>
+<li><strong>部署算力受限</strong>：端侧设备（手机、车载）无法运行千亿参数的巨型模型。</li>
+</ol>
+<p><strong>推理能力蒸馏</strong>的核心使命，就是打破这个三角。我们要做的，是将 Teacher 模型在<strong>推理时（Inference-time）</strong>花费大量算力搜索到的“最佳路径”，内化为 Student 模型的<strong>权重（Weights）</strong>。</p>
+<blockquote>
+<p><strong>核心直觉</strong>：Teacher 模型是在“走迷宫”（试错、回溯、验证）；蒸馏后的 Student 模型手里应该拿着“地图”，直接走向出口。</p>
+</blockquote>
+<hr />
+<h2 id="122-logits">12.2 蒸馏对象的演进：从 Logits 到思维流</h2>
+<p>传统的知识蒸馏（KD）主要关注输出概率分布（Logits）的对齐，但在推理任务中，这种方法几乎完全失效。我们需要蒸馏的是“解决问题的算法”，而非“问题的答案”。</p>
+<h3 id="1221-outcome-distillation">12.2.1 结果蒸馏 (Outcome Distillation) —— 为什么它不够？</h3>
+<ul>
+<li><strong>定义</strong>：Student 只学习 <code>Input -&gt; Final Answer</code>。</li>
+<li><strong>局限性</strong>：对于数学、代码或复杂逻辑，结果蒸馏会导致 Student 陷入<strong>死记硬背（Memorization）</strong>。</li>
+<li><strong>例子</strong>：<ul>
+<li><em>Teacher</em>: 计算 <code>23 * 19</code> -&gt; <code>23 * 20 - 23 = 460 - 23 = 437</code> -&gt; <code>437</code>。</li>
+<li><em>Outcome Distillation</em>: 学习 <code>23 * 19</code> -&gt; <code>437</code>。</li>
+<li><em>后果</em>：Student 遇到 <code>23 * 18</code> 时，因为没学到“分配律”这个算法，依然无法推导。</li>
+</ul>
+</li>
+</ul>
+<h3 id="1222-cot-process-distillation">12.2.2 过程蒸馏 (CoT / Process Distillation)</h3>
+<ul>
+<li><strong>定义</strong>：Student 学习 <code>Input -&gt; &lt;think&gt; Thinking Process &lt;/think&gt; -&gt; Final Answer</code>。</li>
+<li><strong>核心价值</strong>：<ul>
+<li><strong>算法迁移</strong>：Student 学会了分解步骤、设立中间变量、自我检查。</li>
+<li><strong>可解释性</strong>：保留了 <code>&lt;think&gt;</code> 标签，使得小模型的输出依然可查证。</li>
+<li><strong>计算换参数</strong>：小模型参数不足，无法“直觉”出答案，但可以通过消耗更多的输出 token（时间换空间）来弥补参数的劣势。</li>
+</ul>
+</li>
+</ul>
+<h3 id="1223-trajectory-tool-distillation">12.2.3 轨迹与工具蒸馏 (Trajectory &amp; Tool Distillation)</h3>
+<ul>
+<li><strong>定义</strong>：针对 Agent 任务，学习 Teacher 的 <code>Thought -&gt; Action (Tool Call) -&gt; Observation -&gt; Thought</code> 循环。</li>
+<li><strong>难点</strong>：环境是动态的。Teacher 昨天搜到的网页今天可能变了。</li>
+<li><strong>策略</strong>：<ul>
+<li><strong>行为克隆 (Behavior Cloning, BC)</strong>：直接模仿动作序列（容易过拟合）。</li>
+<li><strong>策略蒸馏</strong>：学习“为什么选这个工具”的判断逻辑，而非死板的动作序列。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="123-cot">12.3 CoT 蒸馏的三大核心难题</h2>
+<p>将 Teacher 的 CoT 直接喂给 Student 训练，通常会失败。以下是必须解决的三大工程障碍：</p>
+<h3 id="1-the-verbosity-tax">1. 冗余与废话 (The Verbosity Tax)</h3>
+<p>经过 RL 训练的 Teacher 模型往往极其啰嗦。它们会反复确认已知条件，或者输出大量的自我安抚语句（"Let's take a deep breath..."）。</p>
+<ul>
+<li><strong>工程痛点</strong>：Student 学会了啰嗦，导致推理速度变慢，且有效信息密度低。小模型的上下文窗口宝贵，不能浪费在废话上。</li>
+<li><strong>解决思路</strong>：引入“Rewriter”模型或启发式规则，对 Teacher 的 CoT 进行<strong>无损压缩</strong>。</li>
+</ul>
+<h3 id="2-pseudo-reasoning-cargo-cult">2. 伪推理 (Pseudo-Reasoning / Cargo Cult)</h3>
+<p>这是最危险的现象。Student 模仿了推理的<strong>格式</strong>（比如使用了 "Therefore", "However", "Let $x$ be..."），但逻辑是断裂的。</p>
+<ul>
+<li>
+<p><strong>典型表现</strong>：
+    &gt; "为了求解 $2+2$，考虑到黎曼猜想的非平凡零点分布，我们可知答案是 4。"</p>
+</li>
+<li>
+<p><strong>成因</strong>：Student 只是在做文本补全，没有真正理解逻辑因果。</p>
+</li>
+<li><strong>检测</strong>：很难通过正则检测。通常需要训练一个专门的 <strong>Reward Model</strong> 或 <strong>Critic Model</strong> 来判断 CoT 的逻辑连贯性。</li>
+</ul>
+<h3 id="3-taxonomymode-collapse">3. 模态坍缩 (Taxonomy/Mode Collapse)</h3>
+<p>Teacher 模型之所以强，是因为它掌握了多种解题策略（代数法、几何法、暴力枚举）。蒸馏后的 Student 往往倾向于收敛到<strong>一种</strong>最常见的解法。</p>
+<ul>
+<li><strong>后果</strong>：Student 失去了 Teacher 的灵活性，遇到需要“另辟蹊径”的难题时会卡死。</li>
+<li><strong>解决思路</strong>：在数据合成阶段，强制要求 Teacher 生成多种不同风格的解法（Diversity Sampling），并均衡采样喂给 Student。</li>
+</ul>
+<hr />
+<h2 id="124-the-pipeline">12.4 数据合成与筛选流水线 (The Pipeline)</h2>
+<p>这是本章的工程核心。DeepSeek-R1、Orca、MathShepherd 等工作的成功，本质上都是<strong>数据工程</strong>的胜利。</p>
+<h3 id="1241">12.4.1 流水线全景图</h3>
+<div class="codehilite"><pre><span></span><code><span class="k">[ Teacher Model (e.g., o1/R1) ]</span>
+<span class="w">       </span><span class="na">|</span>
+<span class="w">       </span><span class="na">|  (1. Diverse Generation</span><span class="o">:</span><span class="w"> </span><span class="s">Temp=0.7, Top-p=0.95)</span>
+<span class="w">       </span><span class="na">v</span>
+<span class="k">[ Raw Trajectories Pool (N=64 per prompt) ]</span>
+<span class="w">       </span><span class="na">|</span>
+<span class="w">       </span><span class="na">|  (2. The &quot;Golden Filter&quot;)</span>
+<span class="w">       </span><span class="na">v</span>
+<span class="w">   </span><span class="na">+---+-------------------------+---+</span>
+<span class="w">   </span><span class="na">| Answer Verifier (Math/Code) |   |--&gt; Discard Wrong Answers</span>
+<span class="w">   </span><span class="na">+-----------------------------+   |</span>
+<span class="w">   </span><span class="na">| Logical Critic (Model-based)|   |--&gt; Discard &quot;Right Answer, Wrong Logic&quot;</span>
+<span class="w">   </span><span class="na">+-----------------------------+---+</span>
+<span class="w">       </span><span class="na">|</span>
+<span class="w">       </span><span class="na">v (3. Trace Refinement)</span>
+<span class="na">[ Cleaned &amp; Rewritten CoT ] &lt;---| &quot;Hindsight Relabeling&quot; (Opt.)</span>
+<span class="w">       </span><span class="na">|</span>
+<span class="w">       </span><span class="na">|  (4. Format Normalization)</span>
+<span class="w">       </span><span class="na">v</span>
+<span class="k">[ SFT Training Data: &lt;think&gt;...&lt;/think&gt; ]</span>
+</code></pre></div>
+
+<h3 id="1242">12.4.2 关键步骤详解</h3>
+<h4 id="1-rejection-sampling">1. 拒绝采样 (Rejection Sampling) —— 只要最好的</h4>
+<p>不要训练 Teacher 生成的每一个 Token。Teacher 也是会犯错的。</p>
+<ul>
+<li><strong>操作</strong>：对每个问题，让 Teacher 生成 16~64 个不同的回答。</li>
+<li><strong>过滤标准</strong>：<ul>
+<li><strong>正确性 (Correctness)</strong>：这是底线。利用编译器、数学求解器验证。</li>
+<li><strong>可读性 (Readability)</strong>：计算 CoT 的困惑度（Perplexity）或使用规则过滤掉包含大量乱码、死循环的样本。</li>
+<li><strong>效率 (Efficiency)</strong>：在所有回答正确的样本中，优先选择 <strong>token 数较少但逻辑完整</strong> 的那个。这意味着 Teacher 找到了“捷径”。</li>
+</ul>
+</li>
+</ul>
+<h4 id="2-cleaning-rewriting">2. 逻辑清洗与重写 (Cleaning &amp; Rewriting)</h4>
+<p>Teacher 的原始 CoT 包含大量“思维草稿”。</p>
+<ul>
+<li><strong>去除死胡同</strong>：Teacher 可能尝试了方法 A（失败）-&gt; 方法 B（成功）。<ul>
+<li><em>策略一（保留）</em>：如果你希望 Student 学会纠错，保留全过程。</li>
+<li><em>策略二（剪枝）</em>：如果你希望 Student 高效，剪掉方法 A，伪造成 Teacher 一开始就选择了方法 B。这叫 <strong>Hindsight Experience Replay (HER)</strong>。</li>
+</ul>
+</li>
+<li><strong>格式规范化</strong>：将 Teacher 随意的 "Wait..." 统一替换为标准化的 <code>&lt;step&gt;...&lt;/step&gt;</code> 或 <code>&lt;reflection&gt;...&lt;/reflection&gt;</code> 结构，帮助 Student 建立结构化思维。</li>
+</ul>
+<h4 id="3-de-duplication-de-contamination">3. 数据去重与去污染 (De-duplication &amp; De-contamination)</h4>
+<ul>
+<li>确保蒸馏数据不包含测试集（GSM8K test, HumanEval 等）的题目。</li>
+<li>对题目进行<strong>泛化变体（Augmentation）</strong>：改数字、改实体名、改限制条件，防止 Student 仅仅是记住了这道题的答案。</li>
+</ul>
+<hr />
+<h2 id="125-teacher-student">12.5 Teacher-Student 策略：不仅仅是“一对一”</h2>
+<p>蒸馏不一定是一个 Teacher 教一个 Student。</p>
+<h3 id="1251-multi-teacher-distillation">12.5.1 多教师蒸馏 (Multi-Teacher Distillation)</h3>
+<ul>
+<li><strong>场景</strong>：你需要一个既懂数学又懂代码的模型。</li>
+<li><strong>方法</strong>：<ul>
+<li>用 Math-Teacher 生成数学题的 CoT。</li>
+<li>用 Code-Teacher 生成编程题的 CoT。</li>
+<li>混合数据集训练 Student。</li>
+<li><em>进阶</em>：对于同一道题（如“计算几何”），让两个 Teacher 分别给出解法，让 Student 学习如何综合多种视角。</li>
+</ul>
+</li>
+</ul>
+<h3 id="1252-critic-in-the-loop">12.5.2 批评者辅助 (Critic-in-the-loop)</h3>
+<ul>
+<li>在 Teacher 生成 CoT 后，引入一个专门训练过的 <strong>Critic Model</strong>（或 Prompt 后的 Teacher 自己）来给 CoT 打分。</li>
+<li>不仅判断对错，还判断“推理是否跳跃”、“是否有多余步骤”。</li>
+<li>只将高分的 CoT 加入 SFT 训练集。</li>
+</ul>
+<hr />
+<h2 id="126-rl-sft-deepseek-r1">12.6 RL → SFT 的闭环：DeepSeek-R1 的核心配方</h2>
+<p>DeepSeek-R1 的论文揭示了一个强大的范式：<strong>RL 和 SFT 是可以交替上升的</strong>。</p>
+<h3 id="phase-1-cold-start">Phase 1: 冷启动 (Cold Start)</h3>
+<ul>
+<li><strong>数据</strong>：少量、极高质量的人类/模型混合编写的 CoT 数据。</li>
+<li><strong>目的</strong>：教会基座模型“思考的格式”（如 <code>&lt;think&gt;</code> 标签的使用规范），而非强大的推理能力。让模型变成“可训练状态”。</li>
+</ul>
+<h3 id="phase-2-rl-reasoning-oriented-rl">Phase 2: 推理导向 RL (Reasoning-oriented RL)</h3>
+<ul>
+<li><strong>操作</strong>：在冷启动模型基础上，使用 RLVR（见 Chapter 3），通过大规模探索提升推理能力。</li>
+<li><strong>结果</strong>：获得一个强大的、但在语言表达上可能支离破碎的 Reasoning Checkpoint。</li>
+</ul>
+<h3 id="phase-3-sft-the-harvest">Phase 3: 拒绝采样与 SFT (The Harvest)</h3>
+<ul>
+<li><strong>操作</strong>：利用 Phase 2 的模型作为 Teacher，生成海量数据。进行严格的拒绝采样和清洗。</li>
+<li><strong>目的</strong>：<strong>能力固化</strong>。将 RL 探索出的“隐性策略”转化为 SFT 数据的“显性样本”。</li>
+<li><strong>对象</strong>：这一步产生的数据既可以用来训练更小的 Dense 模型（蒸馏），也可以用来回填给大模型进行下一轮迭代。</li>
+</ul>
+<h3 id="phase-4-sft-general-sft">Phase 4: 全场景 SFT (General SFT)</h3>
+<ul>
+<li><strong>操作</strong>：将推理数据与普通对话、写作、指令遵循数据混合。</li>
+<li><strong>目的</strong>：确保模型在变聪明的同时，没有丧失通用的对话能力（既能做奥数，也能写情书）。</li>
+</ul>
+<hr />
+<h2 id="127">12.7 评测：怎么算蒸馏好了？</h2>
+<p>评估蒸馏模型比评估 Teacher 更复杂，需要多维度的指标。</p>
+<p>| 指标维度 | 具体 Metric | 说明 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">指标维度</th>
+<th style="text-align: left;">具体 Metric</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>准确率保留度</strong></td>
+<td style="text-align: left;"><code>Acc_student / Acc_teacher</code></td>
+<td style="text-align: left;">通常目标是达到 Teacher 的 90-95% 以上。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>推理效率比</strong></td>
+<td style="text-align: left;"><code>Avg_Tokens_student / Avg_Tokens_teacher</code></td>
+<td style="text-align: left;">我们希望这个比率 &lt; 1。Student 应该比 Teacher 更简洁。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>逻辑连贯性</strong></td>
+<td style="text-align: left;">ROS (Reasoning Structure) Score</td>
+<td style="text-align: left;">人工或 GPT-4 评分：中间步骤是否逻辑跳跃？</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>OOD 泛化能力</strong></td>
+<td style="text-align: left;">Pass@1 on New Benchmarks</td>
+<td style="text-align: left;">在未见过的题型上的表现。防止过拟合训练题库。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>格式遵从度</strong></td>
+<td style="text-align: left;">Format Compliance Rate</td>
+<td style="text-align: left;">Student 是否能完美闭合 <code>&lt;think&gt;</code> 标签？代码块是否完整？</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="128">12.8 练习题</h2>
+<h3 id="_1">基础题</h3>
+<p><strong>Q1. 蒸馏的三种对象</strong>
+请简述 Outcome, Process (CoT), Trajectory 三种蒸馏对象的区别，并指出哪种最适合用于训练“能通过 Lean 形式化验证的数学证明助手”？</p>
+<details>
+<summary>点击查看参考答案</summary>
+<ul>
+<li><strong>区别</strong>：<ul>
+<li><strong>Outcome</strong>：仅学习输入和最终答案（证明结论）。</li>
+<li><strong>Process (CoT)</strong>：学习自然语言的思考过程和推导步骤。</li>
+<li><strong>Trajectory</strong>：学习与环境交互的动作序列（如 Lean 的 tactic 指令调用序列）。</li>
+</ul>
+</li>
+<li><strong>最适合 Lean 助手</strong>：<strong>Trajectory Distillation</strong>。<ul>
+<li>Lean 证明是一个与编译器交互的过程，本质上是代码生成和状态空间搜索。学习 Teacher 调用哪些 tactics（策略）以及如何根据 Lean 的报错（Observation）调整策略，比单纯学习自然语言 CoT 更直接有效。</li>
+</ul>
+</li>
+</ul>
+</details>
+<p><strong>Q2. 拒绝采样策略</strong>
+你有一个准确率为 50% 的 Teacher 模型。对于题目 A，它生成了 10 个答案：3 个正确，7 个错误。在这 3 个正确答案中：</p>
+<ul>
+<li>Trace 1: 500 tokens, 逻辑极其详细，包含一个自我纠错。</li>
+<li>Trace 2: 100 tokens, 逻辑跳跃，疑似蒙对的。</li>
+<li>Trace 3: 400 tokens, 逻辑清晰，无废话。</li>
+</ul>
+<p>如果你要训练一个<strong>参数量极小（如 1.5B）</strong>的 Student 模型，你会选哪个 Trace？为什么？</p>
+<details>
+<summary>点击查看参考答案</summary>
+<ul>
+<li><strong>选择</strong>：Trace 3。</li>
+<li><strong>理由</strong>：<ul>
+<li><strong>Trace 2</strong> 风险高，虽然短，但属于“伪推理”，小模型学不会其中的逻辑跳跃，容易导致幻觉。</li>
+<li><strong>Trace 1</strong> 包含了纠错，虽然信息量大，但对于 1.5B 的小模型来说，学习“犯错再纠正”的复杂模式可能太难，且消耗上下文。</li>
+<li><strong>Trace 3</strong> 是“黄金路径”，既有逻辑支撑，又相对简洁，最适合小模型模仿“如何直接做对”。</li>
+</ul>
+</li>
+</ul>
+</details>
+<h3 id="_2">进阶题</h3>
+<p><strong>Q3. 设计“Hindsight Relabeling”算法</strong>
+在 Agent 任务中，Teacher 经常走弯路。例如：
+<code>Search(A) -&gt; 结果无关 -&gt; Search(B) -&gt; 结果相关 -&gt; Answer</code>。
+如果我们直接把这个序列给 Student，Student 就会学会“先搜个无关的 A 试试”。
+请设计一个算法（伪逻辑），将上述 Trace 转化为更高效的训练样本。</p>
+<details>
+<summary>点击查看参考答案</summary>
+<p><strong>算法逻辑：Hindsight Trace Optimization</strong></p>
+<ol>
+<li><strong>输入</strong>：原始轨迹 $T = [a_1, o_1, a_2, o_2, ..., a_n, o_n, \text{Reward}=1]$。</li>
+<li><strong>依赖分析</strong>：<ul>
+<li>从最终答案反向追溯，看答案依赖于哪个 observation。</li>
+<li>假设答案只依赖于 $o_2$ (Search B 的结果)，而不依赖 $o_1$。</li>
+</ul>
+</li>
+<li><strong>轨迹剪枝</strong>：<ul>
+<li>标记 $a_1, o_1$ 为“无效探索”。</li>
+<li>构建新轨迹 $T' = [a_2, o_2, ..., \text{Answer}]$。</li>
+</ul>
+</li>
+<li><strong>思维链修补 (Thought Patching)</strong>：<ul>
+<li>原始的 $a_2$ 之前的 Thought 可能是“A 没用，我试试 B”。</li>
+<li>需要将 $a_2$ 之前的 Thought 重写为：“为了解决这个问题，根据关键词分析，直接搜索 B 是最合理的。”（这一步可以用一个小型的 Rewrite Model 实现）。</li>
+</ul>
+</li>
+<li><strong>输出</strong>：$T'$ 作为训练样本。Student 将学会直接执行 $a_2$。</li>
+</ol>
+</details>
+<h3 id="_3">挑战题（开放性）</h3>
+<p><strong>Q4. 蒸馏中的“过度自信”与“无知声明”</strong>
+RL 训练出来的 Teacher 往往非常自信，即使在瞎编时也语气坚定。蒸馏后的 Student 继承了这种自信。
+在工业界落地（如医疗咨询）时，我们极其需要模型在不确定时说“我不知道”。
+请设计一套数据构建方案，利用现有的 Teacher 模型，训练 Student 学会“拒答”或“声明不确定性”。</p>
+<details>
+<summary>点击查看参考答案</summary>
+<p><strong>方案设计：不确定性校准蒸馏</strong></p>
+<ol>
+<li><strong>构造对抗/无解数据集</strong>：<ul>
+<li>收集一批无法回答的问题（如信息缺失、甚至含有虚假前提的问题）。</li>
+<li>收集一批处于知识边界的高难问题。</li>
+</ul>
+</li>
+<li><strong>Teacher 探测与标注</strong>：<ul>
+<li>让 Teacher 对这些问题生成回答。</li>
+<li>如果 Teacher 强行回答（幻觉），使用外部工具（Search/Fact Check）判定其错误。</li>
+<li><strong>关键步骤</strong>：构建“负反馈 CoT”。<ul>
+<li>Prompt Teacher：“你之前的回答是错的，因为前提不存在。请重新生成一段思考过程，分析为什么这个问题无法回答，并最终输出‘我无法回答’。”</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>混入训练集</strong>：<ul>
+<li>正样本：可解问题 -&gt; 正常推理 -&gt; 答案。</li>
+<li>负样本：不可解问题 -&gt; 分析缺口/悖论 -&gt; 拒答。</li>
+</ul>
+</li>
+<li><strong>置信度校准 (Calibration)</strong>：<ul>
+<li>在 CoT 结尾要求 Student 输出 <code>&lt;confidence&gt;score&lt;/confidence&gt;</code>。</li>
+<li>训练数据中，对于正确答案标注高分，对于拒答或模糊答案标注低分。</li>
+</ul>
+</li>
+<li><strong>结果</strong>：Student 不仅学会了做题，还学会了分析“这题为什么不能做”，从而安全地拒答。</li>
+</ol>
+</details>
+<hr />
+<h2 id="129-gotchas">12.9 常见陷阱与调试技巧 (Gotchas)</h2>
+<p>| 现象 | 可能原因 | 调试/解决技巧 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">现象</th>
+<th style="text-align: left;">可能原因</th>
+<th style="text-align: left;">调试/解决技巧</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Student 变“哑巴”</strong></td>
+<td style="text-align: left;">拒绝采样过于严格，导致留下的数据量太少，或者数据分布偏差严重（只剩简单题）。</td>
+<td style="text-align: left;">1. 降低 Filter 阈值。 2. 增加 Teacher 生成时的 Temperature 以获得更多样性的样本（Recall up）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>无限循环</strong></td>
+<td style="text-align: left;">Student 学会了 Teacher 的“反复检查”模式，陷入 <code>&lt;think&gt;</code> 的死循环。</td>
+<td style="text-align: left;">在推理时强制设置 max_new_tokens。在训练数据中，用规则截断超过 N 步的重复检查。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>格式崩坏</strong></td>
+<td style="text-align: left;">Student 经常忘记闭合 <code>&lt;/think&gt;</code> 标签，导致答案混在思考中。</td>
+<td style="text-align: left;">1. 检查 Tokenizer 是否将 <code>&lt;think&gt;</code> 设为 special token。 2. 在 Loss 计算时提高格式 token 的权重。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>能力退化</strong></td>
+<td style="text-align: left;">使用了太强的 Teacher 蒸馏太弱的 Student（如 GPT-4 -&gt; 0.5B），Student 容量不足以拟合复杂逻辑。</td>
+<td style="text-align: left;"><strong>课程蒸馏 (Curriculum Distillation)</strong>：先用中等模型（7B）蒸馏 Teacher，再用 7B 教 0.5B。或者简化 CoT 的详细程度。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>“对答案”现象</strong></td>
+<td style="text-align: left;">训练数据中 CoT 和 Answer 的因果性不强（CoT 是瞎编的，Answer 是对的）。</td>
+<td style="text-align: left;">加强 <strong>Critic Model</strong> 的介入，过滤掉逻辑不通顺的样本。</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_4">延伸阅读</h2>
+<ul>
+<li><strong>DeepSeek-R1 Technical Report</strong>: 必读。详细介绍了 Cold Start -&gt; RL -&gt; SFT 的完整流程。</li>
+<li><strong>Distilling Step-by-Step (Google)</strong>: 经典的 CoT 蒸馏论文，提出了用 CoT 作为训练目标的范式。</li>
+<li><strong>Orca 2 (Microsoft)</strong>: 探讨了如何教小模型使用不同的推理策略（Cautious Reasoning），而不仅仅是模仿。</li>
+<li><strong>MathShepherd</strong>: 关于如何通过过程奖励（Process Reward）来验证和筛选高质量数学推理路径的经典工作。</li>
+</ul>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter11.html" class="nav-link prev">← Chapter 11｜DeepResearch：长程研究型 Agent</a><a href="chapter13.html" class="nav-link next">Chapter 13｜RL 友好环境构建：把任务做成“可学、可验、可复现” →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

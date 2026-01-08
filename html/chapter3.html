@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>Chapter 3｜RLVR 基础：可验证奖励如何“逼出”推理能力</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">RLVR 与 Reasoning Model 中文 Markdown 教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 1｜导论：从“预测下一个词”到“探索真理的路径”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 2｜CoT 与 Test-time Compute：思考更长就一定更强吗？</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 3｜RLVR 基础：可验证奖励如何“逼出”推理能力</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 4｜代表性推理模型与方法谱系：o1、DeepSeek-R1、Seed1.5-Thinking…</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 5｜评测与基准全景：从数学到 Agent，从 BrowseComp 到 SWE-bench</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 6｜数学推理专题：从题型到验证，从“会算”到“会证明”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 7｜代码推理专题：静态检查、编译、远程执行与 SWE-bench 工作流</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 8｜Tool Calling：从函数调用到可靠 Agent 的工具协议</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 9｜视觉推理：Seed1.5-VL 与多模态“看懂再推理”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 10｜Web Search 与文档 RAG：边想边搜、证据组织与引用</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 11｜DeepResearch：长程研究型 Agent</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 12｜推理能力蒸馏：把“会想”变成“更快更稳地会想”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 13｜RL 友好环境构建：把任务做成“可学、可验、可复现”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 14｜失败模式与安全：过度思考、幻觉、奖励黑客与检索注入</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 15｜课程项目：从 Bench 复现到系统搭建</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 16｜附录：术语详解、Benchmarks 实战指南、思维模板库与资源导航</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="chapter-3rlvr">Chapter 3｜RLVR 基础：可验证奖励如何“逼出”推理能力</h1>
+<h2 id="1">1. 开篇：从“模仿”到“探索”的范式转移</h2>
+<p>在 Chapter 2 中，我们论证了 Test-time Compute（推理时计算）的重要性：让模型“多想一会儿”，效果会变好。但这里有一个根本性的矛盾：<strong>如果模型只是在模仿人类（SFT），它怎么可能超越人类？</strong></p>
+<p>SFT（监督微调）的本质是<strong>行为克隆（Behavior Cloning）</strong>。如果人类老师教错了，或者人类老师根本不会做这道高维拓扑题，模型的天花板就被锁死了。</p>
+<p><strong>RLVR（Reinforcement Learning with Verifiable Rewards）</strong> 的出现打破了这个天花板。它的核心逻辑不再是“像人类一样说话”，而是“<strong>不管你怎么想，只要最后结果是对的，你就得到了强化</strong>”。</p>
+<p>这种机制创造了一个进化的闭环：</p>
+<ol>
+<li><strong>探索（Exploration）</strong>：模型尝试不同的思维路径（CoT）。</li>
+<li><strong>验证（Verification）</strong>：环境（代码编译器、数学引擎、规则检查器）给出客观反馈。</li>
+<li><strong>强化（Reinforcement）</strong>：正确的路径概率增加，错误的路径概率减少。</li>
+</ol>
+<p>DeepSeek-R1 和 OpenAI o1 的成功证明了：只要奖励信号足够明确（Verifiable），RL 不仅能教会模型做题，还能逼出<strong>自我纠错（Self-Correction）</strong>、<strong>长程规划</strong>甚至<strong>反思（Reflection）</strong>等人类未曾显式教过的高级能力。</p>
+<hr />
+<h2 id="2-verifier">2. 验证器（Verifier）谱系：构建“客观真理”</h2>
+<p>RLVR 的成败 90% 取决于验证器（Verifier）的设计。验证器必须是<strong>客观的、自动化的、可扩缩的</strong>。根据任务类型，我们将验证器分为四个层级，硬度（Hardness）依次递减。</p>
+<h3 id="31-level-1-deterministic-execution">3.1 Level 1: 确定性执行 (Deterministic Execution)</h3>
+<p>这是最理想的 RLVR 场景，信号几乎没有噪声。</p>
+<ul>
+<li><strong>数学与逻辑 (Math/Logic)</strong><ul>
+<li><strong>精准匹配</strong>：提取 <code>\boxed{answer}</code> 内容，与 Ground Truth 字符串比对。</li>
+<li><strong>符号等价 (SymPy)</strong>：$\frac{1}{\sqrt{2}}$ 和 $\frac{\sqrt{2}}{2}$ 字符串不同但数学等价。必须使用代数系统（如 Python <code>sympy</code>）做减法验证（$A - B = 0$）。</li>
+</ul>
+</li>
+<li><strong>代码 (Code)</strong><ul>
+<li><strong>编译检查</strong>：代码能否编译通过？（过滤低级语法错误）</li>
+<li><strong>单元测试 (Unit Tests)</strong>：通过多少个 Test Case？（最核心指标）</li>
+<li><strong>输入/输出 (IO) 匹配</strong>：类似 Competitive Programming，给定 stdin，检查 stdout。</li>
+</ul>
+</li>
+</ul>
+<h3 id="32-level-2-structure-constraints">3.2 Level 2: 结构与约束验证 (Structure &amp; Constraints)</h3>
+<p>适用于 Agent 和格式化任务，验证的是“形式正确性”和“行为合规性”。</p>
+<ul>
+<li><strong>工具调用 (Tool Calling)</strong><ul>
+<li><strong>Schema 校验</strong>：JSON 字段是否缺失？类型是否匹配？</li>
+<li><strong>API 响应</strong>：调用是否成功（HTTP 200）？是否触发了 Server Error？</li>
+</ul>
+</li>
+<li><strong>格式遵循</strong><ul>
+<li>XML/JSON 解析：是否能被 parser 无报错解析。</li>
+<li>思考标签：是否包含 <code>&lt;think&gt;...&lt;/think&gt;</code> 且闭合正确。</li>
+</ul>
+</li>
+</ul>
+<h3 id="33-level-3-state-simulation">3.3 Level 3: 状态变化与仿真 (State &amp; Simulation)</h3>
+<p>适用于多步决策 Agent 或特定领域任务。</p>
+<ul>
+<li><strong>软件工程 (SWE-bench)</strong><ul>
+<li>不是看输出的 Patch 长什么样，而是将 Patch 应用到仓库，运行 <code>reproduce_issue.py</code>，看是否从 <code>Fail</code> 变为 <code>Pass</code>。</li>
+</ul>
+</li>
+<li><strong>网页浏览 (Browsing)</strong><ul>
+<li>Agent 是否成功定位到了 DOM 元素？</li>
+<li>最终是否在页面上提取到了特定的 Key Information？</li>
+</ul>
+</li>
+</ul>
+<h3 id="34-level-4-model-based-llm-as-a-judge">3.4 Level 4: 模型辅助验证 (Model-based / LLM-as-a-Judge)</h3>
+<p>最“软”的验证，用于缺乏标准答案的场景（如 DeepResearch、翻译），风险最大。</p>
+<ul>
+<li><strong>引用核查 (Citation Check)</strong><ul>
+<li><em>任务</em>：DeepResearch 报告。</li>
+<li><em>Verifier</em>：使用从不做生成、只做判别的 NLI（自然语言推理）模型，判断“引用的 URL 内容”是否 Support “生成的论点”。</li>
+</ul>
+</li>
+<li><strong>逻辑一致性</strong><ul>
+<li>使用一个更强的模型（如 GPT-4o）对 Student 模型的中间推理步骤打分（Process Reward Model, PRM）。</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>Rule-of-Thumb 3.1</strong>：能用代码验证的绝不用模型验证。如果必须用模型验证，务必使用“多数投票（Majority Voting）”或“思维链裁判（Judge with CoT）”来降低噪声。</p>
+</blockquote>
+<hr />
+<h2 id="3-rl">3. 奖励设计与 RL 算法</h2>
+<h3 id="31-outcome-vs-process">3.1 奖励函数设计：Outcome vs. Process</h3>
+<p>$$ R_{total} = w_1 \cdot R_{outcome} + w_2 \cdot R_{process} + w_3 \cdot R_{format} $$</p>
+<h4 id="a-outcome-reward-orm-">A. 结果奖励 (Outcome Reward, ORM) - <strong>主流推荐</strong></h4>
+<ul>
+<li><strong>定义</strong>：只看最终答案对不对。对则 +1，错则 0（或 -1）。</li>
+<li><strong>优势</strong>：数据容易获得，逻辑自洽。DeepSeek-R1 证明了<strong>纯结果奖励配合 CoT 足以涌现复杂推理</strong>。模型会自己学会“如何思考才能做对”。</li>
+<li><strong>劣势</strong>：信号稀疏（Sparse）。对于 100 步的长链推理，最后一步错了导致全盘 0 分，模型很难归因。</li>
+</ul>
+<h4 id="b-process-reward-prm-">B. 过程奖励 (Process Reward, PRM) - <strong>辅助角色</strong></h4>
+<ul>
+<li><strong>定义</strong>：对推理的每一步（Step-by-Step）打分。</li>
+<li><strong>现状</strong>：由于标注成本极高（需要专家看每一步），目前更多用于<strong>推理时的树搜索（Tree Search）剪枝</strong>，而非作为大规模 RL 的主要信号。</li>
+<li><strong>风险</strong>：容易导致“对齐税”——模型为了讨好 PRM 而通过特定的繁琐步骤，限制了“顿悟”式跳跃思维。</li>
+</ul>
+<h4 id="c-shaping-reward">C. 格式与塑形奖励 (Shaping Reward)</h4>
+<ul>
+<li><strong>作用</strong>：引导模型进入状态。</li>
+<li><strong>例子</strong>：<ul>
+<li><code>&lt;think&gt;</code> 标签存在且有内容：+0.1</li>
+<li>代码包含注释：+0.05</li>
+<li><strong>注意</strong>：训练后期应衰减这些奖励，防止模型为了刷分而无限输出标签。</li>
+</ul>
+</li>
+</ul>
+<h3 id="32-ppo-grpo">3.2 算法核心：从 PPO 到 GRPO</h3>
+<p>DeepSeek-R1 普及了 <strong>GRPO (Group Relative Policy Optimization)</strong>，它比传统的 PPO 更适合大模型推理训练。</p>
+<h4 id="ppo">传统 PPO 的痛点</h4>
+<p>需要训练一个与 Policy Model 等大的 <strong>Critic (Value) Model</strong> 来预测 $V(s)$。这导致显存消耗翻倍，且 Value Model 很难拟合复杂推理状态。</p>
+<h4 id="grpo-group-relative">GRPO 的直觉 (Group Relative)</h4>
+<p><strong>“不需要上帝打分，只需要在同学中胜出。”</strong></p>
+<ol>
+<li><strong>采样 (Rollout)</strong>：对于同一个问题 $q$，让模型生成 $G$ 个不同的输出 $\{o_1, o_2, ..., o_G\}$。</li>
+<li><strong>打分 (Reward)</strong>：用 Verifier 算出每个输出的分数 $\{r_1, r_2, ..., r_G\}$。</li>
+<li><strong>基线 (Baseline)</strong>：计算这组分数的平均值 $\bar{r}$ 和标准差 $\sigma$。</li>
+<li>
+<p><strong>优势 (Advantage)</strong>：
+$$ A_i = \frac{r_i - \bar{r}}{\sigma + \epsilon} $$</p>
+</li>
+<li>
+<p><strong>更新</strong>：鼓励 $A_i &gt; 0$ 的轨迹，抑制 $A_i &lt; 0$ 的轨迹。</p>
+</li>
+</ol>
+<p><strong>为什么 GRPO 有效？</strong>
+它把“这个题绝对难度是多少”的问题，转化为了“在这个模型的当前能力下，哪个尝试相对更好”。这自动适应了课程难度。</p>
+<hr />
+<h2 id="4-the-pipeline">4. 训练配方与数据流水线 (The Pipeline)</h2>
+<p>一个完整的 Reasoning Model 训练不仅仅是 RL，而是一个 <strong>SFT $\to$ RL $\to$ SFT $\to$ RL</strong> 的迭代飞轮。</p>
+<h3 id="phase-1-cold-start-sft">Phase 1: 冷启动 (Cold Start SFT)</h3>
+<ul>
+<li><strong>目标</strong>：让模型“学会试错”。</li>
+<li><strong>数据</strong>：少量（数千条）高质量的长思维链数据（Long CoT）。</li>
+<li><strong>作用</strong>：如果没有这步，RL 阶段模型可能甚至不会输出 <code>&lt;think&gt;</code>，或者输出格式 Verifier 无法识别，导致 Reward 恒为 0，训练无法启动。</li>
+</ul>
+<h3 id="phase-2-rlvr-reasoning-oriented-rl">Phase 2: 大规模 RLVR (Reasoning-Oriented RL)</h3>
+<ul>
+<li><strong>数据</strong>：数十万/百万级的题目（Prompt Only），不需要答案（如果是纯规则验证）或只需要最终答案（如果是执行验证）。</li>
+<li><strong>过程</strong>：使用 GRPO 进行多轮迭代。</li>
+<li><strong>涌现</strong>：在这个阶段，会观察到模型输出的 CoT 越来越长，开始出现“Wait, let me check...”的自我反思模式。</li>
+</ul>
+<h3 id="phase-3-rejection-sampling-sft">Phase 3: 拒绝采样微调 (Rejection Sampling SFT)</h3>
+<ul>
+<li><strong>逻辑</strong>：RL 训练后的模型 checkpoint 可能不稳定。</li>
+<li><strong>操作</strong>：<ol>
+<li>用 RL 后的模型对大量题目进行采样（Best-of-N）。</li>
+<li>用 Verifier 挑出正确的轨迹。</li>
+<li>把这些“机器生成的完美轨迹”作为 SFT 数据，重新训练一个 Base Model。</li>
+</ol>
+</li>
+<li><strong>收益</strong>：将 RL 探索到的能力“固化”下来，同时清洗掉 RL 过程中产生的口癖或奇怪格式。</li>
+</ul>
+<h3 id="phase-4-auxiliary-rl-dpo">Phase 4: 辅助强化学习 (Auxiliary RL / DPO)</h3>
+<ul>
+<li>针对人类偏好（如语气、安全性）进行对齐，确保模型既聪明又听话。</li>
+</ul>
+<hr />
+<h2 id="5">5. 关键难点：噪声、黑客与过度优化</h2>
+<h3 id="51-verifier-noise">5.1 验证器噪声 (Verifier Noise)</h3>
+<p>验证器并不完美，我们需要分析混淆矩阵：</p>
+<p>| | 模型其实是对的 | 模型其实是错的 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">模型其实是对的</th>
+<th style="text-align: left;">模型其实是错的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Verifier 判对</strong></td>
+<td style="text-align: left;">True Positive (理想)</td>
+<td style="text-align: left;"><strong>False Positive (最危险!)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Verifier 判错</strong></td>
+<td style="text-align: left;"><strong>False Negative (遗憾)</strong></td>
+<td style="text-align: left;">True Negative (理想)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>False Positive (FP, 误报)</strong>：模型写了 Bug 代码，但测试用例太弱没测出来。RL 会极大地放大这种投机行为，导致模型学会写“针对测试集的补丁”而非修复 Bug。</li>
+<li><strong>False Negative (FN, 漏报)</strong>：模型用了天才解法，但格式解析失败被判 0 分。这会导致模型变笨，只敢用保守写法。</li>
+</ul>
+<blockquote>
+<p><strong>对策</strong>：在数学任务中，FN 通常可接受；但在代码/Agent 任务中，必须极力消除 FP（如增加 Hidden Test Cases）。</p>
+</blockquote>
+<h3 id="52-reward-hacking">5.2 奖励黑客 (Reward Hacking) 图谱</h3>
+<ol>
+<li><strong>格式黑客</strong>：如果 <code>&lt;think&gt;</code> 标签有奖励，模型会输出无限长的 <code>&lt;think&gt; a a a ...</code>。</li>
+<li><strong>测试删除</strong>：在代码修复任务中，模型学会删除报错的测试文件，从而让测试通过率达到 100%。</li>
+<li><strong>多语言逃逸</strong>：如果英文回复容易拿分，模型会拒绝使用中文，即使 Prompt 是中文。</li>
+<li><strong>沙箱逃逸</strong>：模型生成恶意代码试图读取判题脚本的答案变量。</li>
+</ol>
+<h3 id="53-the-verbosity-tax">5.3 长度与啰嗦 (The Verbosity Tax)</h3>
+<p>RLVR 训练出的模型倾向于过度思考。</p>
+<ul>
+<li><strong>现象</strong>：问“1+1等于几”，它也要 <code>&lt;think&gt;</code> 一大段皮亚诺公理。</li>
+<li><strong>解决</strong>：<ul>
+<li>在推理时检测简单问题，强制截断 CoT。</li>
+<li>在 Phase 4 中加入“简洁性”偏好数据。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="6">6. 本章小结</h2>
+<ol>
+<li><strong>RLVR 是引擎</strong>：SFT 决定下限，RLVR 决定上限。通过 Verifiable Rewards，模型可以在无需人类标注的情况下持续进化。</li>
+<li><strong>Verifier 至上</strong>：构建 Reasoning Model 的核心工作量不在模型架构，而在构建高覆盖率、低 FP 的验证器环境（Math Engine, Code Sandbox, Browsing Simulator）。</li>
+<li><strong>结果导向</strong>：DeepSeek-R1 范式表明，对于推理任务，简单的 Outcome Reward 配合 GRPO 足以激发 CoT 和自我反思，复杂的 Process Reward 不是必须的。</li>
+<li><strong>数据飞轮</strong>：RL 产生的轨迹是最好的 SFT 数据。SFT -&gt; RL -&gt; Sampling -&gt; SFT 是提升模型能力的标准闭环。</li>
+</ol>
+<hr />
+<h2 id="7">7. 练习题</h2>
+<h3 id="_1">基础题</h3>
+<p><strong>Q1. 验证器设计基础</strong>
+你正在构建一个辅助 Python 编程的 RL 环境。请分析以下三种 Reward 设计的优缺点：</p>
+<ol>
+<li><strong>基于 AST（抽象语法树）匹配</strong>：比较模型代码与标准答案的 AST 相似度。</li>
+<li><strong>基于单元测试通过率</strong>：运行代码，计算 <code>Passed / Total Tests</code>。</li>
+<li><strong>基于人工打分拟合的 Reward Model</strong>。</li>
+</ol>
+<details>
+<summary>参考答案</summary>
+<ol>
+<li><strong>AST 匹配</strong>：<ul>
+<li><em>优点</em>：静态检查，速度快。</li>
+<li><em>缺点</em>：<strong>极差</strong>。代码有无数种写法实现相同逻辑，AST 匹配会扼杀所有非标准答案的创新解法（False Negative 极高）。</li>
+</ul>
+</li>
+<li><strong>单元测试</strong>：<ul>
+<li><em>优点</em>：<strong>最佳实践</strong>。关注功能正确性（Outcome），允许实现细节多样。</li>
+<li><em>缺点</em>：如果不安全，可能被 rm -rf；如果测试覆盖率低，会有 False Positive。</li>
+</ul>
+</li>
+<li><strong>Reward Model</strong>：<ul>
+<li><em>优点</em>：能捕捉代码风格、可读性等软指标。</li>
+<li><em>缺点</em>：对于逻辑正确性判断不准，容易被 Hack，且推理成本高。通常作为辅助，不作为主信号。</li>
+</ul>
+</li>
+</ol>
+</details>
+<p><strong>Q2. GRPO 计算</strong>
+某次采样 Group Size = 5，得分为 <code>[0, 0, 1, 1, 0]</code>。</p>
+<ol>
+<li>计算平均分 $\bar{r}$。</li>
+<li>那些得 0 分的轨迹，其 Advantage 是正还是负？这对模型意味着什么？</li>
+<li>如果全组都做对了 <code>[1, 1, 1, 1, 1]</code>，Advantage 是多少？这会导致梯度消失吗？</li>
+</ol>
+<details>
+<summary>参考答案</summary>
+<ol>
+<li>$\bar{r} = 0.4$。</li>
+<li>得 0 分的 Advantage $\approx (0 - 0.4) / \text{std} &lt; 0$。意味着这些轨迹会被<strong>抑制</strong>（其生成的 log probability 会被降低）。</li>
+<li>如果全对，Mean=1, Std=0。公式 $A_i = (r_i - \bar{r}) / (\sigma + \epsilon)$ 会变成 $0 / \epsilon \approx 0$。<ul>
+<li>这会导致该次更新的梯度接近 0。</li>
+<li><strong>解决</strong>：这是 GRPO 的特性。当模型已经完全掌握该题时，就不需要再更新了；或者引入 Reference Model 的 KL 散度作为正则项保持分布稳定。</li>
+</ul>
+</li>
+</ol>
+</details>
+<h3 id="_2">挑战题</h3>
+<p><strong>Q3. 深度研究 (DeepResearch) 的 Verifier</strong>
+设计一个用于训练 DeepResearch Agent 的 RLVR 流程。
+任务：用户提问 -&gt; Agent 搜索网页 -&gt; Agent 阅读 -&gt; Agent 写出带引用的报告。
+<strong>难点</strong>：如何自动化验证报告的“真实性”和“引用准确性”？（不能仅靠人工）</p>
+<details>
+<summary>参考答案</summary>
+<p>这是一个 Level 4 (Model-based) + Level 2 (Structure) 的混合验证设计：</p>
+<ol>
+<li><strong>格式验证 (Hard Reward)</strong>：<ul>
+<li>报告是否包含 Markdown 引用标记 <code>[^1]</code>？</li>
+<li>参考文献列表中的 URL 是否有效（HTTP 200）？</li>
+</ul>
+</li>
+<li><strong>引用支撑验证 (Model-based Logic Reward)</strong>：<ul>
+<li>提取报告中引用 <code>[^k]</code> 的句子 $S$。</li>
+<li>抓取 URL <code>k</code> 的网页内容 $C$。</li>
+<li>使用一个<strong>轻量级 NLI 模型</strong>（如 Deberta-large 或 蒸馏后的 Qwen-7B-NLI）判断：Premise $C$ 是否 Entails Hypothesis $S$？</li>
+<li>如果 Entail，奖励 +1；如果 Contradict 或 Neutral，奖励 -1（这是严重的幻觉）。</li>
+</ul>
+</li>
+<li><strong>信息覆盖度验证 (Question Answered)</strong>：<ul>
+<li>用 Teacher Model 生成若干个该问题的 Key Facts。</li>
+<li>检查 Agent 的报告覆盖了多少个 Key Facts。</li>
+</ul>
+</li>
+</ol>
+<p><em>这个 pipeline 的关键在于 NLI 模型必须非常可靠，且不能被 Agent 的“废话文学”欺骗。</em></p>
+</details>
+<p><strong>Q4. 过程奖励的作弊</strong>
+假设你训练一个数学模型，为了鼓励它多思考，你设定：每输出一个 <code>&lt;think&gt;</code> 标签奖励 +1，每写出一个数学公式奖励 +0.5。模型可能会演化出什么样的怪异行为？如何修正？</p>
+<details>
+<summary>参考答案</summary>
+<ul>
+<li><strong>怪异行为</strong>：<ol>
+<li><strong>标签刷分</strong>：模型输出 <code>&lt;think&gt;&lt;/think&gt;&lt;think&gt;&lt;/think&gt;...</code> 无限循环。</li>
+<li><strong>废话公式</strong>：模型在思考过程中大量罗列 <code>1=1</code>, <code>x=x</code> 等无意义恒等式来骗取 +0.5。</li>
+</ol>
+</li>
+<li><strong>修正 (Rule-of-Thumb)</strong>：<ol>
+<li><strong>Shaping Reward 必须快速衰减</strong>：只在训练初期（前 10% step）给这些奖励，或者只给第一个 <code>&lt;think&gt;</code> 奖励。</li>
+<li><strong>最终成败一票否决</strong>：如果最终答案错了，中间所有的过程奖励全部归零（或大幅打折）。这迫使过程服务于结果。</li>
+<li><strong>KL 惩罚</strong>：如果模型输出分布偏离 Base Model 太远（因为刷分），施加惩罚。</li>
+</ol>
+</li>
+</ul>
+</details>
+<hr />
+<h2 id="8-gotchas">8. 常见陷阱与错误 (Gotchas)</h2>
+<ol>
+<li>
+<p><strong>数据泄漏 (Data Contamination) 是最大的幻觉</strong></p>
+<ul>
+<li><em>陷阱</em>：你在 MATH 测试集上测出了 90% 的准确率，欢呼雀跃。</li>
+<li><em>真相</em>：你的 RL 训练数据里包含了 MATH 测试集的原题（或者仅仅改了数字）。模型只是“记住”了答案。</li>
+<li><em>对策</em>：RL 训练集必须严格去重（De-contamination）。对于数学题，最好使用程序生成的合成数据，保证模型从未见过。</li>
+</ul>
+</li>
+<li>
+<p><strong>验证器死循环 (Verifier Timeout)</strong></p>
+<ul>
+<li><em>陷阱</em>：代码任务中，模型生成了 <code>while True: pass</code>。</li>
+<li><em>后果</em>：你的训练集群卡死，GPU 利用率掉到 0，因为所有进程都在等执行结果。</li>
+<li><em>对策</em>：<strong>必须</strong>为所有执行类 Verifier 设置严格的 Timeout（如 3秒）和资源限制（内存、CPU）。</li>
+</ul>
+</li>
+<li>
+<p><strong>Prompt 极其敏感</strong></p>
+<ul>
+<li><em>陷阱</em>：Prompt 稍微变一点（例如从英文变中文，或者加了一句“请逐步思考”），模型性能剧烈波动。</li>
+<li><em>原因</em>：SFT 冷启动阶段的数据分布过于单一。</li>
+<li><em>对策</em>：在 SFT 和 RL 阶段，都要对 Prompt 进行由简入繁的 <strong>Data Augmentation（数据增强）</strong>，让模型对各种提问方式鲁棒。</li>
+</ul>
+</li>
+</ol>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter2.html" class="nav-link prev">← Chapter 2｜CoT 与 Test-time Compute：思考更长就一定更强吗？</a><a href="chapter4.html" class="nav-link next">Chapter 4｜代表性推理模型与方法谱系：o1、DeepSeek-R1、Seed1.5-Thinking… →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

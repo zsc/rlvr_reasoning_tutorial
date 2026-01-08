@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>Chapter 16｜附录：术语详解、Benchmarks 实战指南、思维模板库与资源导航</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">RLVR 与 Reasoning Model 中文 Markdown 教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 1｜导论：从“预测下一个词”到“探索真理的路径”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 2｜CoT 与 Test-time Compute：思考更长就一定更强吗？</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 3｜RLVR 基础：可验证奖励如何“逼出”推理能力</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 4｜代表性推理模型与方法谱系：o1、DeepSeek-R1、Seed1.5-Thinking…</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 5｜评测与基准全景：从数学到 Agent，从 BrowseComp 到 SWE-bench</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 6｜数学推理专题：从题型到验证，从“会算”到“会证明”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 7｜代码推理专题：静态检查、编译、远程执行与 SWE-bench 工作流</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 8｜Tool Calling：从函数调用到可靠 Agent 的工具协议</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 9｜视觉推理：Seed1.5-VL 与多模态“看懂再推理”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 10｜Web Search 与文档 RAG：边想边搜、证据组织与引用</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 11｜DeepResearch：长程研究型 Agent</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 12｜推理能力蒸馏：把“会想”变成“更快更稳地会想”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 13｜RL 友好环境构建：把任务做成“可学、可验、可复现”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 14｜失败模式与安全：过度思考、幻觉、奖励黑客与检索注入</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 15｜课程项目：从 Bench 复现到系统搭建</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 16｜附录：术语详解、Benchmarks 实战指南、思维模板库与资源导航</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="chapter-16benchmarks">Chapter 16｜附录：术语详解、Benchmarks 实战指南、思维模板库与资源导航</h1>
+<h2 id="161">16.1 本章使用说明</h2>
+<p>本章是全书的<strong>“工具箱”</strong>。当你在这个快速发展的领域中迷失于各种缩写、不知道该用哪个数据集验证模型、或者设计 Agent 流程卡壳时，请查阅本章。</p>
+<p><strong>本章包含四个高密度信息模块：</strong></p>
+<ol>
+<li><strong>术语百科 (Encyclopedia)</strong>：不仅是定义，更包含该术语在 RLVR/Reasoning 语境下的<strong>隐含意义</strong>与<strong>误区</strong>。</li>
+<li><strong>Benchmarks 选型指南 (Selection Guide)</strong>：按能力维度拆解，重点标注了<strong>“测什么”、“有什么坑”</strong>以及<strong>“SOTA 水平”</strong>。</li>
+<li><strong>通用思维模板库 (Reasoning Patterns)</strong>：将 o1、DeepResearch、SWE-bench 等复杂流程抽象为<strong>伪代码/流程逻辑</strong>，可直接用于 Prompt Engineering 或 Agent 编排。</li>
+<li><strong>学习路径索引</strong>：习题与论文的结构化导航。</li>
+</ol>
+<hr />
+<h2 id="162-extended-glossary">16.2 术语详解 (Extended Glossary)</h2>
+<h3 id="model-training">第一部分：模型与训练机制 (Model &amp; Training)</h3>
+<p>| 术语 | 全称 | 深度解析 &amp; Rule of Thumb |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">术语</th>
+<th style="text-align: left;">全称</th>
+<th style="text-align: left;">深度解析 &amp; Rule of Thumb</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>RLVR</strong></td>
+<td style="text-align: left;"><strong>RL with Verifiable Rewards</strong></td>
+<td style="text-align: left;"><strong>定义</strong>：利用编译器、数学答案、单元测试等“客观真值”作为奖励信号的强化学习。<br><strong>核心价值</strong>：解决了 RLHF 中人类偏好（Reward Model）不准、不稳、太贵的问题。<br><strong>误区</strong>：以为 RLVR 只能做数学/代码。其实只要能定义“验证函数”（如格式检查、关键词命中），都能用 RLVR。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Reasoning Model</strong></td>
+<td style="text-align: left;"><strong>推理模型 / 思考模型</strong></td>
+<td style="text-align: left;"><strong>定义</strong>：特指通过大规模 RL（如 GRPO/PPO）训练，学会了在输出最终答案前生成长思维链（Long CoT）的模型（如 o1, DeepSeek-R1）。<br><strong>特征</strong>：具备自我纠错（Self-Correction）、回溯（Backtracking）和反思能力。<br><strong>Token 消耗</strong>：通常会产生大量对用户不可见的 Hidden Tokens。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Process Reward (PRM)</strong></td>
+<td style="text-align: left;"><strong>Process Reward Model</strong></td>
+<td style="text-align: left;"><strong>定义</strong>：给推理的“每一步”打分，而不是只给“最后结果”打分。<br><strong>比喻</strong>：老师不仅看你答案对不对（ORM），还给你的解题步骤给分。<br><strong>难点</strong>：标注极难（需要专家），且容易导致“步骤骗分”。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Test-time Compute</strong></td>
+<td style="text-align: left;"><strong>推理时计算</strong></td>
+<td style="text-align: left;"><strong>定义</strong>：用“时间换智能”。<br><strong>三种模式</strong>：<br>1. <strong>Dense</strong>：写更长的 CoT（o1 模式）。<br>2. <strong>Sparse / BoN</strong>：生成 N 个答案，选最好的（Best-of-N）。<br>3. <strong>Tree Search</strong>：蒙特卡洛树搜索（MCTS）等。<br><strong>法则</strong>：Scaling Law 在推理侧同样适用，算力越多，效果越好。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Distillation</strong></td>
+<td style="text-align: left;"><strong>能力蒸馏</strong></td>
+<td style="text-align: left;"><strong>在 Reasoning 语境下</strong>：特指用强模型（Teacher，如 o1）生成的“长思维链数据”去微调小模型（Student），让小模型学会“像大模型一样思考”，而不仅仅是模仿答案。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Cold Start</strong></td>
+<td style="text-align: left;"><strong>冷启动数据</strong></td>
+<td style="text-align: left;"><strong>定义</strong>：在 RL 之前，必须先通过 SFT 让模型具备基础的指令遵循和格式能力，否则 RL 根本探索不到正向奖励（Reward Sparse 问题）。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="agent-deepresearch-agent-application">第二部分：Agent 与 DeepResearch (Agent &amp; Application)</h3>
+<p>| 术语 | 全称 | 深度解析 &amp; Rule of Thumb |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">术语</th>
+<th style="text-align: left;">全称</th>
+<th style="text-align: left;">深度解析 &amp; Rule of Thumb</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>DeepResearch</strong></td>
+<td style="text-align: left;"><strong>深度研究</strong></td>
+<td style="text-align: left;"><strong>区别于 Search</strong>：Search 是“找答案”，DeepResearch 是“写论文”。它包含：<br>1. <strong>广度</strong>：遍历多个源。<br>2. <strong>深度</strong>：点击链接进入二级页面（Vertical Traversal）。<br>3. <strong>合成</strong>：处理冲突信息，去重，长文写作。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tool Use</strong></td>
+<td style="text-align: left;"><strong>工具调用 / Function Calling</strong></td>
+<td style="text-align: left;"><strong>本质</strong>：模型本身没有手，它通过输出特定的 JSON/文本，让外部程序（Python解释器、浏览器）执行操作，并将结果（Observation）返还给它。<br><strong>关键指标</strong>：格式依从性（Format Compliance）和 参数正确性。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Trajectory</strong></td>
+<td style="text-align: left;"><strong>交互轨迹</strong></td>
+<td style="text-align: left;"><strong>定义</strong>：Agent 完成任务的全过程记录。包含：<code>User Query -&gt; Thought -&gt; Action -&gt; Observation -&gt; Thought ... -&gt; Final Answer</code>。<br><strong>用途</strong>：这是 Agent 训练（SFT/RL）的最核心数据格式。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Grounding</strong></td>
+<td style="text-align: left;"><strong>落地 / 依据</strong></td>
+<td style="text-align: left;"><strong>定义</strong>：模型的输出必须有明确的来源支撑。<br><strong>在 RAG 中</strong>：指回答中的每一句话都能链接到检索回来的文档片段（Citation），而非模型瞎编。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Reward Hacking</strong></td>
+<td style="text-align: left;"><strong>奖励黑客</strong></td>
+<td style="text-align: left;"><strong>现象</strong>：模型为了拿高分，走了捷径。<br><strong>例子</strong>：为了满足“回答要长”的奖励，模型开始通过重复废话来凑字数；或者为了通过代码测试，写了 <code>return True</code> 来欺骗测试用例。</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="163-benchmarks">16.3 Benchmarks 全景选型指南</h2>
+<blockquote>
+<p><strong>选择原则</strong>：不要只看榜单分数，要看该 Benchmark 是否覆盖了你关心的<strong>错误模式</strong>。</p>
+</blockquote>
+<h3 id="1-code-swe">1. 编程与软件工程 (Code &amp; SWE)</h3>
+<p>| Benchmark | 类型 | 难度 | 核心特性 | 避坑/注意点 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Benchmark</th>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">难度</th>
+<th style="text-align: left;">核心特性</th>
+<th style="text-align: left;">避坑/注意点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>HumanEval</strong></td>
+<td style="text-align: left;">函数级</td>
+<td style="text-align: left;">⭐⭐</td>
+<td style="text-align: left;">经典的 Python 函数补全。</td>
+<td style="text-align: left;"><strong>过时警告</strong>：现代模型基本都刷满了，且训练数据污染严重，已无法区分强模型差异。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MBPP</strong></td>
+<td style="text-align: left;">函数级</td>
+<td style="text-align: left;">⭐⭐</td>
+<td style="text-align: left;">类似 HumanEval，入门级。</td>
+<td style="text-align: left;">同上。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>LiveCodeBench</strong></td>
+<td style="text-align: left;">竞赛级</td>
+<td style="text-align: left;">⭐⭐⭐</td>
+<td style="text-align: left;"><strong>动态更新</strong>：收集 LeetCode/Codeforces 比赛题。</td>
+<td style="text-align: left;"><strong>推荐</strong>：防止数据泄露的最佳选择，考察真正的解题能力。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SWE-bench</strong></td>
+<td style="text-align: left;">仓库级</td>
+<td style="text-align: left;">⭐⭐⭐⭐⭐</td>
+<td style="text-align: left;"><strong>黄金标准</strong>：基于真实 GitHub Issue。需理解多文件、环境配置、复现 Bug。</td>
+<td style="text-align: left;">极难。大多数模型得分是个位数。<strong>SWE-bench Verified</strong> 是人工清洗过的子集，更可靠。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RepoBench</strong></td>
+<td style="text-align: left;">补全级</td>
+<td style="text-align: left;">⭐⭐⭐</td>
+<td style="text-align: left;">考察跨文件（Cross-file）的代码补全能力。</td>
+<td style="text-align: left;">适合评测 RAG 在代码库中的检索能力。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-math-logic">2. 数学与逻辑 (Math &amp; Logic)</h3>
+<p>| Benchmark | 类型 | 难度 | 核心特性 | 避坑/注意点 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Benchmark</th>
+<th style="text-align: left;">类型</th>
+<th style="text-align: left;">难度</th>
+<th style="text-align: left;">核心特性</th>
+<th style="text-align: left;">避坑/注意点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>GSM8K</strong></td>
+<td style="text-align: left;">小学应用题</td>
+<td style="text-align: left;">⭐⭐</td>
+<td style="text-align: left;">基础的多步推理。</td>
+<td style="text-align: left;">已饱和。现在主要用来做<strong>快速回归测试</strong>，看模型有没有变傻。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MATH</strong></td>
+<td style="text-align: left;">竞赛数学</td>
+<td style="text-align: left;">⭐⭐⭐⭐</td>
+<td style="text-align: left;">涵盖代数、几何、计数、数论等。</td>
+<td style="text-align: left;"><strong>主流标准</strong>。目前 Reasoning Model 的主战场。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>AIME / AMC</strong></td>
+<td style="text-align: left;">高阶竞赛</td>
+<td style="text-align: left;">⭐⭐⭐⭐⭐</td>
+<td style="text-align: left;">美国数学邀请赛真题。</td>
+<td style="text-align: left;">区分 o1/R1 级别顶尖模型的标尺。普通模型通常接近 0 分。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>OlympiadBench</strong></td>
+<td style="text-align: left;">奥数</td>
+<td style="text-align: left;">⭐⭐⭐⭐⭐</td>
+<td style="text-align: left;">国际奥数级别。</td>
+<td style="text-align: left;">极难，包含证明题。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-deepresearch-web">3. 深度研究与浏览 (DeepResearch &amp; Web) —— <em>本书重点</em></h3>
+<p>| Benchmark | 来源 | 侧重能力 | 为什么重要？(Why it matters) |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Benchmark</th>
+<th style="text-align: left;">来源</th>
+<th style="text-align: left;">侧重能力</th>
+<th style="text-align: left;">为什么重要？(Why it matters)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>BrowseComp</strong></td>
+<td style="text-align: left;">Tohoku NLP</td>
+<td style="text-align: left;">基础浏览</td>
+<td style="text-align: left;">提供了 WARC 文件（网页快照），<strong>可复现</strong>。解决了“网页变了导致评测不准”的痛点。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>BrowseComp-Plus</strong></td>
+<td style="text-align: left;">Tohoku NLP</td>
+<td style="text-align: left;">长程浏览</td>
+<td style="text-align: left;">任务更复杂，需要更多步的操作。适合测 Agent 的长程规划稳定性。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>BrowseComp-ZH</strong></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;"><strong>中文</strong>生态</td>
+<td style="text-align: left;"><strong>唯一</strong>专注于中文网页结构、中文搜索习惯的 Agent 评测。做中文 DeepResearch 必测。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>WebWalkerQA</strong></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">纵深遍历</td>
+<td style="text-align: left;">不只测“搜索”，测“点击”。考察 Agent 是否能深入网站层级结构（Site Structure）找信息。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>GAIA</strong></td>
+<td style="text-align: left;">Meta</td>
+<td style="text-align: left;">通用助手</td>
+<td style="text-align: left;">极难。需要组合：搜索、读取 PDF、Excel 计算、听音频等多种能力。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SimpleQA</strong></td>
+<td style="text-align: left;">OpenAI</td>
+<td style="text-align: left;">事实准确性</td>
+<td style="text-align: left;">短答案。用来测幻觉（Hallucination）。如果你的 Agent 连这个都做不对，别做 DeepResearch。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4-tool-vision">4. 工具与多模态 (Tool &amp; Vision)</h3>
+<p>| Benchmark | 侧重 | 描述 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Benchmark</th>
+<th style="text-align: left;">侧重</th>
+<th style="text-align: left;">描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>BFCL (Berkeley)</strong></td>
+<td style="text-align: left;">格式</td>
+<td style="text-align: left;">专注测 Function Calling 的语法准确率（AST Tree Matching）。做 Tool Use 必测。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MMMU</strong></td>
+<td style="text-align: left;">专家多模态</td>
+<td style="text-align: left;">需要大学水平的知识（读电路图、病理切片、乐谱）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MathVista</strong></td>
+<td style="text-align: left;">视觉数学</td>
+<td style="text-align: left;">几何图题、函数图像题。Reasoning Model 的视觉短板通常在这里暴露。</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="164-agent">16.4 通用推理与 Agent 结构模板库</h2>
+<p>这些模板是设计 System Prompt 或 Agent 工作流的<strong>逻辑骨架</strong>。</p>
+<h3 id="athinking-process-o1r1">模板 A：Thinking Process (o1/R1 风格思维流)</h3>
+<blockquote>
+<p><strong>适用场景</strong>：复杂逻辑题、数学证明、代码架构设计。
+<strong>特点</strong>：强制模型在输出答案前进行“内心独白”。</p>
+</blockquote>
+<div class="codehilite"><pre><span></span><code>&lt;thinking&gt;
+
+1.  **Deconstruct**: Analyze the user&#39;s request. Identify core constraints and edge cases.
+    *   Constraint A: ...
+    *   Constraint B: ...
+
+2.  **Initial Plan**: Propose a method to solve it.
+    *   Method 1: ... (Pros/Cons)
+    *   Method 2: ... (Pros/Cons)
+    *   Selection: I will choose Method 1 because...
+
+3.  **Execution &amp; Self-Correction (Loop)**:
+    *   Step 1: Calculate/Draft...
+    *   *Self-Check*: Is this result reasonable? Let me double-check.
+    *   *Correction*: Wait, I made a mistake in assumption X. Re-calculating...
+
+4.  **Final Verification**: 
+    *   Does the answer meet Constraint A? Yes.
+    *   Does it meet Constraint B? Yes.
+
+5.  **Output Generation**: Formulate the final response based on the verified steps.
+&lt;/thinking&gt;
+</code></pre></div>
+
+<h3 id="bdeepresearch-loop">模板 B：DeepResearch Loop (深度研究循环)</h3>
+<blockquote>
+<p><strong>适用场景</strong>：生成长篇行业报告、竞品分析。
+<strong>特点</strong>：边想边搜，动态停止。</p>
+</blockquote>
+<div class="codehilite"><pre><span></span><code>[State: Initialization]
+User Query -&gt; Generate 3-5 sub-questions (Search Intent).
+
+[State: Iterative Research]
+WHILE (Information is insufficient) AND (Steps &lt; Max_Steps):
+
+    1.  **Action**: Execute Search / Browse Tool.
+    2.  **Observation**: Read snippets/content.
+    3.  **Assessment**: 
+        - Is this info relevant? (Filter)
+        - Is it reliable? (Verify Source)
+        - Does it conflict with previous info? (Conflict Resolution)
+    4.  **Navigation**: 
+        - Need more details? -&gt; Click Link (WebWalker behavior).
+        - Need broad info? -&gt; New Search Query.
+        - Enough info? -&gt; BREAK loop.
+
+[State: Synthesis]
+
+1.  Group facts by sub-topics.
+2.  Draft structure (Introduction -&gt; Key Findings -&gt; Evidence -&gt; Conclusion).
+3.  Add citations ([1], [2]...) linking to specific URLs.
+
+[State: Final Output]
+Generate Report.
+</code></pre></div>
+
+<h3 id="cswe-bench-repair-flow">模板 C：SWE-bench Repair Flow (软件修复流)</h3>
+<blockquote>
+<p><strong>适用场景</strong>：自动修 Bug Agent。
+<strong>特点</strong>：严谨的“复现-修复-验证”闭环。</p>
+</blockquote>
+<div class="codehilite"><pre><span></span><code>1.  **Explore**:
+    - List files. Read README. Understand repo structure.
+
+2.  **Reproduce (CRITICAL)**:
+    - Create a `reproduce_issue.py` based on the Issue description.
+    - Run it -&gt; Expect FAILURE (Confirming the bug exists).
+
+3.  **Locate**:
+    - Grep/Search for error messages or keywords.
+    - Read relevant code context.
+
+4.  **Patch**:
+    - Thought: How to fix without breaking other things?
+    - Action: Edit code file.
+
+5.  **Verify**:
+    - Run `reproduce_issue.py` -&gt; Expect PASS.
+    - Run existing tests -&gt; Expect PASS (No regression).
+
+6.  **Submit**:
+    - Generate Pull Request description.
+</code></pre></div>
+
+<hr />
+<h2 id="165-exercise-index">16.5 习题索引 (Exercise Index)</h2>
+<p>为了方便复习，我们将全书习题按<strong>能力点</strong>重新归类：</p>
+<ul>
+<li>
+<p><strong>基础概念 (Basics)</strong></p>
+<ul>
+<li>(Ch1) 辨析 Reasoning Model 与 LLM。</li>
+<li>(Ch3) 设计数学题的 Verifier 函数。</li>
+<li>(Ch13) 将自然语言任务转化为 Gym 环境规格书。</li>
+</ul>
+</li>
+<li>
+<p><strong>CoT 与 Prompt Engineering</strong></p>
+<ul>
+<li>(Ch2) 设计防止“过度思考”的停机策略。</li>
+<li>(Ch2) 对比 Best-of-N 与 Tree Search 的优劣。</li>
+<li>(Ch6) 构造“符号漂移”陷阱题并写出标准 CoT。</li>
+</ul>
+</li>
+<li>
+<p><strong>Agent 与工具 (Agent &amp; Tools)</strong></p>
+<ul>
+<li>(Ch8) 设计订票系统的 Tool Schema (含错误处理)。</li>
+<li>(Ch10) 为“市场分析”任务设计搜索词与证据表。</li>
+<li>(Ch14) 构造 Prompt Injection 攻击 Web Agent。</li>
+</ul>
+</li>
+<li>
+<p><strong>实战与系统设计 (System Design)</strong></p>
+<ul>
+<li>(Ch5) 为企业 RAG 选型 Benchmark。</li>
+<li>(Ch7) 模拟 SWE-bench：从日志推导修复步骤。</li>
+<li>(Ch11) <strong>[挑战]</strong> 设计 DeepResearch Agent 的完整评测方案（含 WebWalker）。</li>
+<li>(Ch12) 设计 o1 到 7B 模型的蒸馏流水线（数据清洗标准）。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="166-curated-reading-list">16.6 推荐阅读清单 (Curated Reading List)</h2>
+<blockquote>
+<p><strong>DeepResearch 特别推荐</strong>：</p>
+<ul>
+<li><strong>BrowseComp / BrowseComp-Plus</strong>: <em>Tohoku NLP 团队</em>. 了解如何构建可复现的网页浏览评测环境。</li>
+<li><strong>Mind2Web / WebArena</strong>: 网页 Agent 的经典基准。</li>
+<li><strong>OpenAI Deep Research Technical Report</strong>: (如有) 学习其关于“迭代搜索”和“长文合成”的方法论。</li>
+</ul>
+<p><strong>RLVR 与 Reasoning 必读</strong>：</p>
+<ul>
+<li><strong>Let's Verify Step by Step</strong>: <em>OpenAI</em>. Process Reward Model (PRM) 的奠基之作。</li>
+<li><strong>DeepSeek-R1 / OpenAI o1 System Card</strong>: 了解强化学习在推理模型中的实际应用与 Scaling Law。</li>
+<li><strong>Scaling Laws for Test-Time Compute</strong>: 理解为什么推理时算力越多，模型越强。</li>
+</ul>
+<p><strong>Code &amp; SWE 必读</strong>：</p>
+<ul>
+<li><strong>SWE-bench: Can Language Models Resolve Real-World GitHub Issues?</strong>: 软件工程 Agent 的圣经。</li>
+<li><strong>LiveCodeBench</strong>: 了解如何做防污染的动态评测。</li>
+</ul>
+</blockquote>
+<hr />
+<h2 id="167">16.7 版本记录</h2>
+<ul>
+<li><strong>v1.0 (2025-01)</strong>: 初始版本。<ul>
+<li>涵盖 RLVR, o1, R1, Seed, BrowseComp, SWE-bench 等核心概念。</li>
+<li>重点补充了 DeepResearch 和 中文浏览评测 的内容。</li>
+</ul>
+</li>
+<li><strong>TODO</strong>:<ul>
+<li>补充关于 <strong>Vision-Language Reasoning</strong> 的更多细节（待 Seed-VL 论文进一步解析）。</li>
+<li>增加 <strong>Audio/Video</strong> 多模态推理的章节。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<p><strong>全书结语</strong>：
+构建推理模型和 Agent 是一场马拉松。从 CoT 的设计到 RLVR 环境的构建，再到 DeepResearch 的复杂交互，每一步都需要耐心与严谨。希望本书提供的 Roadmap、Checklist 和 Rule-of-Thumb 能成为你工程实践中的指南针。</p>
+<p><strong>Keep Thinking, Keep Verifying.</strong></p>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter15.html" class="nav-link prev">← Chapter 15｜课程项目：从 Bench 复现到系统搭建</a><a href="CLAUDE.html" class="nav-link next">Untitled →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

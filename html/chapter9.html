@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>Chapter 9｜视觉推理：Seed1.5-VL 与多模态“看懂再推理”</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">RLVR 与 Reasoning Model 中文 Markdown 教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 1｜导论：从“预测下一个词”到“探索真理的路径”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 2｜CoT 与 Test-time Compute：思考更长就一定更强吗？</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 3｜RLVR 基础：可验证奖励如何“逼出”推理能力</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 4｜代表性推理模型与方法谱系：o1、DeepSeek-R1、Seed1.5-Thinking…</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 5｜评测与基准全景：从数学到 Agent，从 BrowseComp 到 SWE-bench</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 6｜数学推理专题：从题型到验证，从“会算”到“会证明”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 7｜代码推理专题：静态检查、编译、远程执行与 SWE-bench 工作流</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 8｜Tool Calling：从函数调用到可靠 Agent 的工具协议</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 9｜视觉推理：Seed1.5-VL 与多模态“看懂再推理”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 10｜Web Search 与文档 RAG：边想边搜、证据组织与引用</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 11｜DeepResearch：长程研究型 Agent</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 12｜推理能力蒸馏：把“会想”变成“更快更稳地会想”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 13｜RL 友好环境构建：把任务做成“可学、可验、可复现”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 14｜失败模式与安全：过度思考、幻觉、奖励黑客与检索注入</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 15｜课程项目：从 Bench 复现到系统搭建</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 16｜附录：术语详解、Benchmarks 实战指南、思维模板库与资源导航</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="chapter-9seed15-vl">Chapter 9｜视觉推理：Seed1.5-VL 与多模态“看懂再推理”</h1>
+<h2 id="91">9.1 开篇：从“看图说话”到“视觉思维链”</h2>
+<p>在多模态大模型（LMM）的早期阶段（如 CLIP、LLaVA-v1.5 时代），模型的主要能力是<strong>对齐（Alignment）</strong>——即把图片中的“猫”和文本中的“cat”对应起来。这解决了<strong>感知（Perception）</strong>问题，但没有解决<strong>推理（Reasoning）</strong>问题。</p>
+<p><strong>视觉推理（Visual Reasoning）</strong>是 Reasoning Model 浪潮中的第二战场。它要求模型不仅能“看见”像素，还能基于像素证据进行多步逻辑推演。</p>
+<p>想象一个场景：给模型一张复杂的<strong>物理电路图</strong>，问“如果开关 S1 闭合，灯泡 L2 会亮吗？”</p>
+<ul>
+<li><strong>感知层</strong>：识别出线段是导线，圆圈是灯泡，折线是电阻。</li>
+<li><strong>推理层</strong>：应用物理定律（基尔霍夫定律），分析串并联关系，判断电流走向。</li>
+<li><strong>反思层</strong>：重新检查电路图中是否有“短路”或“断路”的微小细节。</li>
+</ul>
+<p>本章将深入探讨如何将 <strong>CoT（思维链）</strong> 引入视觉领域，以及 <strong>Seed1.5-VL</strong> 等模型如何通过混合训练（Interleaved Training）和强化学习（RLVR），实现从“看图说话”到“看图解题”的质变。</p>
+<h3 id="_1">本章核心议题</h3>
+<ol>
+<li><strong>Visual CoT 机制</strong>：De-rendering（去渲染化）与 Evidence Grounding（证据锚定）。</li>
+<li><strong>主动感知（Active Perception）</strong>：为什么推理模型需要“放大镜”和“重看”机制。</li>
+<li><strong>视觉 RLVR</strong>：如何设计奖励函数来“逼”出模型看清细微图表数据的能力。</li>
+<li><strong>Seed1.5-VL 与前沿架构</strong>：混合数据流训练对推理能力的贡献。</li>
+</ol>
+<hr />
+<h2 id="92">9.2 视觉推理的本质：跨模态的证据链</h2>
+<p>在纯文本推理中，所有信息都在 Context Window 里；但在视觉推理中，信息被“压缩”在像素里。推理的第一步，往往是<strong>解压（Decompression）</strong>。</p>
+<h3 id="921">9.2.1 视觉证据的三种形态</h3>
+<p>模型在推理时，需要将像素转化为以下三种中间形态之一，CoT 才能继续进行：</p>
+<ol>
+<li>
+<p><strong>符号化证据 (Symbolic/Textual Evidence)</strong></p>
+<ul>
+<li><em>定义</em>：图片中的文字、数字、公式。</li>
+<li><em>难点</em>：OCR 错误会导致推理崩盘（把 <code>3.5</code> 看成 <code>8.5</code>）。</li>
+<li><em>RLVR 对策</em>：强制模型在推理第一步输出“Read out values: ...”。</li>
+</ul>
+</li>
+<li>
+<p><strong>结构化证据 (Structural/Spatial Evidence)</strong></p>
+<ul>
+<li><em>定义</em>：物体间的拓扑关系（A 在 B 之上，C 包含 D）。</li>
+<li><em>例子</em>：流程图中箭头的指向、UI 界面中按钮的层级。</li>
+<li><em>难点</em>：ViT（Vision Transformer）对空间位置的感知往往不如 CNN 精确，容易出现方位幻觉。</li>
+</ul>
+</li>
+<li>
+<p><strong>语义证据 (Semantic/Visual Evidence)</strong></p>
+<ul>
+<li><em>定义</em>：颜色、材质、动作状态、情感倾向。</li>
+<li><em>例子</em>：“这个苹果看起来腐烂了”（基于颜色的推理）。</li>
+</ul>
+</li>
+</ol>
+<h3 id="922-visual-de-rendering">9.2.2 视觉去渲染化 (Visual De-rendering)</h3>
+<p>这是视觉推理中最高效的 <strong>Rule of Thumb</strong>：
+<strong>不要让模型直接看着图算答案，先让它把图“翻译”成代码或表格。</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="k">[原始图片: 柱状图]</span>
+<span class="w">      </span><span class="na">|</span>
+<span class="w">      </span><span class="na">v</span>
+<span class="na">(错误路径</span><span class="o">:</span><span class="w"> </span><span class="s">直接推理) -&gt; &quot;最高的柱子大约是 50...&quot; (模糊)</span>
+<span class="w">      </span><span class="na">|</span>
+<span class="na">(正确路径</span><span class="o">:</span><span class="w"> </span><span class="s">Visual De-rendering)</span>
+<span class="w">      </span><span class="na">|</span>
+<span class="w">      </span><span class="na">+-&gt; Step 1</span><span class="o">:</span><span class="w"> </span><span class="s">生成 Python/Markdown 代码</span>
+<span class="w">      </span><span class="na">|   &quot;Bar A</span><span class="o">:</span><span class="w"> </span><span class="s">height=48, color=red&quot;</span>
+<span class="w">      </span><span class="na">|   &quot;Bar B</span><span class="o">:</span><span class="w"> </span><span class="s">height=52, color=blue&quot;</span>
+<span class="w">      </span><span class="na">|</span>
+<span class="w">      </span><span class="na">+-&gt; Step 2</span><span class="o">:</span><span class="w"> </span><span class="s">基于代码推理</span>
+<span class="w">          </span><span class="na">&quot;52 &gt; 48, so Blue is highest.&quot;</span>
+</code></pre></div>
+
+<p>这种方法将“视觉推理”转化为了“代码/文本推理”，极大地提高了准确率，且过程<strong>可验证</strong>。</p>
+<hr />
+<h2 id="93-visual-cot">9.3 视觉思维链 (Visual CoT) 的运作机制</h2>
+<p>DeepSeek-R1 或 o1 的核心是“更长的思考时间”。在视觉中，这体现为<strong>“看-想-再看”</strong>的循环。</p>
+<h3 id="931-look-think-relook">9.3.1 Look-Think-Relook 循环</h3>
+<p>一个理想的视觉推理 Agent 的工作流如下：</p>
+<ol>
+<li><strong>全局扫描 (Global Glance)</strong><ul>
+<li>使用低分辨率（如 448x448）快速浏览全图。</li>
+<li><em>Thought</em>: "这是一张财务报表，主要数据在右下角的表格里。"</li>
+</ul>
+</li>
+<li><strong>假设提出 (Hypothesis Generation)</strong><ul>
+<li><em>Thought</em>: "用户问利润增长率，我需要找到 2023 和 2024 的 Net Income。"</li>
+</ul>
+</li>
+<li><strong>主动感知 (Active Perception / Zoom-in)</strong><ul>
+<li><strong>关键动作</strong>：模型输出一个 Crop 操作或坐标 <code>crop(x1, y1, x2, y2)</code>。</li>
+<li>系统将该区域切片并放大，作为新的高分辨率输入喂给模型。</li>
+</ul>
+</li>
+<li><strong>精细提取 (Fine-grained Extraction)</strong><ul>
+<li><em>Thought</em>: "放大看，2023 是 1,050，2024 是 1,200。"</li>
+</ul>
+</li>
+<li><strong>逻辑验算 (Verification)</strong><ul>
+<li><em>Thought</em>: "计算增长率 (1200-1050)/1050... 等等，我再检查一下单位，是'百万'还是'十亿'？" -&gt; <strong>Back to Step 3</strong>。</li>
+</ul>
+</li>
+</ol>
+<h3 id="932-seed15-vl-interleaved-training">9.3.2 Seed1.5-VL 与 Interleaved Training 的意义</h3>
+<p><strong>Seed1.5-VL</strong> 等前沿模型的一个关键特性是使用了大规模的 <strong>Interleaved Image-Text Data</strong>（图文交错数据）进行预训练。</p>
+<ul>
+<li><strong>传统数据</strong>：<code>(Image, Caption)</code> 对。模型学到的是静态描述。</li>
+<li><strong>交错数据</strong>：<code>Text -&gt; Image -&gt; Text -&gt; Image</code>（如包含图片的 PDF、教程网页、幻灯片）。</li>
+<li><strong>推理意义</strong>：模型学到了<strong>上下文逻辑</strong>。例如，在看图 2 之前，模型已经读了图 1 和中间的文本，这建立了“多图推理”和“跨模态连贯性”的基础。</li>
+</ul>
+<blockquote>
+<p><strong>Rule of Thumb</strong>: 如果你的任务涉及多页文档或视频帧推理，必须选择经过 Interleaved Training 的基座模型，单纯做过 SFT 的 Caption 模型（如早期的 LLaVA）无法处理时序/因果逻辑。</p>
+</blockquote>
+<hr />
+<h2 id="94-rlvr">9.4 视觉任务中的 RLVR 工程实践</h2>
+<p>如何对视觉任务实施 <strong>Reinforcement Learning with Verifiable Rewards</strong>？视觉不像数学题那样有唯一的 $\LaTeX$ 答案，但我们依然可以构造“可验证的孤岛”。</p>
+<h3 id="941-verifier">9.4.1 验证器（Verifier）构建指南</h3>
+<p>| 任务类型 | Verifier 策略 | 具体实现 (Reward Function) |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">任务类型</th>
+<th style="text-align: left;">Verifier 策略</th>
+<th style="text-align: left;">具体实现 (Reward Function)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>视觉数学 (Geometry)</strong></td>
+<td style="text-align: left;"><strong>Symbolic Solver</strong></td>
+<td style="text-align: left;">1. 让模型输出几何参数（边长、角度）。<br>2. 用 Python (SymPy) 验证这些参数是否满足几何定理（如勾股定理）。<br>3. 满足给 Process Reward。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>图表理解 (Charts)</strong></td>
+<td style="text-align: left;"><strong>Data Reconstruction</strong></td>
+<td style="text-align: left;">1. 强制模型先还原数据表 (Markdown Table)。<br>2. 将还原的表与 Ground Truth Table 比对。<br>3. 容忍度：数值误差 &lt; 2% 给满分。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>GUI Agent</strong></td>
+<td style="text-align: left;"><strong>State Change</strong></td>
+<td style="text-align: left;">1. 模型输出点击坐标 $(x,y)$。<br>2. 模拟器执行点击。<br>3. 检查 HTML DOM 树是否发生预期变化（如跳转到新 URL 或弹窗出现）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>OCR / 文档</strong></td>
+<td style="text-align: left;"><strong>Consistency Check</strong></td>
+<td style="text-align: left;">1. 模型输出提取的文本。<br>2. 调用外部传统 OCR 引擎（Tesseract/Paddle）提取文本。<br>3. 计算 LCS (最长公共子序列) 或 Levenshtein 距离作为奖励信号。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="942">9.4.2 负向奖励：对抗视觉幻觉</h3>
+<p>在 RL 训练中，必须加入对幻觉的惩罚（Negative Reward），否则模型会学会“猜答案”。</p>
+<ul>
+<li><strong>Object Existence Check</strong>: 如果模型推理中提到了“红色的雨伞”，但 Ground Truth 的 Object Detection 列表中没有雨伞，给予重罚（-1.0）。</li>
+<li><strong>Position Check</strong>: 如果模型说“A 在 B 左边”，但 Bounding Box 坐标显示 $x_A &gt; x_B$，给予惩罚。</li>
+</ul>
+<hr />
+<h2 id="95-benchmarks">9.5 关键基准评测 (Benchmarks) 深度解析</h2>
+<p>做视觉推理，不要只跑 COCO Caption，那是测感知的。请关注以下 Reasoning 榜单：</p>
+<ol>
+<li><strong>MathVista (Visual Mathematical Reasoning)</strong><ul>
+<li><em>核心</em>：包含几何、函数图、拼图、立体图形。</li>
+<li><em>痛点</em>：很多模型死在“看不清坐标轴刻度”或“分不清立体图形的遮挡关系”。</li>
+</ul>
+</li>
+<li><strong>MMMU (Massive Multi-discipline Multimodal Understanding)</strong><ul>
+<li><em>核心</em>：大学水平的考试题（医学、艺术、工程）。需要领域知识 + 视觉识别。</li>
+<li><em>Insight</em>：这是目前区分“玩具模型”和“生产力模型”的分水岭。</li>
+</ul>
+</li>
+<li><strong>DocVQA / ChartQA</strong><ul>
+<li><em>核心</em>：文档和图表。</li>
+<li><em>RL 友好度</em>：极高。因为答案通常是原文中的具体片段或数值，非常适合做 RLVR。</li>
+</ul>
+</li>
+<li><strong>OmniBench / ScreenAgent</strong><ul>
+<li><em>核心</em>：GUI 操作。</li>
+<li><em>考察点</em>：不仅看图，还要理解图标的功能语义（汉堡菜单代表“设置”或“列表”）。</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="96-gotchas">9.6 常见陷阱与调试技巧 (Gotchas)</h2>
+<h3 id="1-resolution-gap">陷阱 1：分辨率灾难 (Resolution Gap)</h3>
+<ul>
+<li><strong>现象</strong>：人类肉眼能看清的小字，模型死活看不清，开始瞎编。</li>
+<li><strong>原因</strong>：大多数 VLM 将图片 Resize 到 336x336 或 448x448。A4 文档缩放到这个尺寸，文字基本是一团糊。</li>
+<li><strong>解法</strong>：<ol>
+<li><strong>切片（Slicing）</strong>：将大图切成 4-9 张小图喂进去（这也是 Monkey, LLaVA-Next 等模型的做法）。</li>
+<li><strong>DeepResearch 策略</strong>：先读文字版（PDF Parse），把图片只作为插图辅助，不要强行只靠像素读字。</li>
+</ol>
+</li>
+</ul>
+<h3 id="2-prior-bias">陷阱 2：先验知识覆盖视觉证据 (Prior Bias)</h3>
+<ul>
+<li><strong>现象</strong>：给模型看一张“显示 12:00 的钟表”图片，但 prompt 里有一些误导信息，模型可能会忽略图片。或者给一张“绿色的草莓”，模型坚持说是红色的。</li>
+<li><strong>调试</strong>：调整 System Prompt，强调“Image evidence overrides world knowledge”（图片证据优先于世界知识）。</li>
+</ul>
+<h3 id="3-coordinate-misalignment">陷阱 3：坐标空间未对齐 (Coordinate Misalignment)</h3>
+<ul>
+<li><strong>现象</strong>：模型能画出 Bounding Box，但问它“左上角是什么”时回答错误。</li>
+<li><strong>原因</strong>：文本 Tokenizer 和视觉 Encoder 的 Positional Embedding 没对齐。</li>
+<li><strong>Trick</strong>：<strong>Set-of-Marks (SoM)</strong>。在输入模型前，用脚本在原图的物体上覆盖半透明的数字标签（1, 2, 3...）。让模型回答“物体 3 是什么”，准确率会飙升。</li>
+</ul>
+<hr />
+<h2 id="97">9.7 本章小结</h2>
+<ol>
+<li><strong>视觉推理是“解压缩”过程</strong>：优秀的视觉推理模型擅长通过 De-rendering 将像素转化为文本或代码证据。</li>
+<li><strong>Seed1.5-VL 范式</strong>：利用图文交错数据和动态分辨率，模拟人类的“浏览-聚焦”过程。</li>
+<li><strong>RLVR 落地视觉</strong>：通过几何一致性、OCR 交叉验证和模拟器反馈，我们可以为视觉任务构建稠密的奖励信号。</li>
+<li><strong>工程化建议</strong>：在实际应用中，务必使用切片技术（Slicing）解决分辨率问题，并尝试 SoM 提示法提升定位精度。</li>
+</ol>
+<hr />
+<h2 id="98">9.8 习题与参考答案</h2>
+<h3 id="chartqa-cot">基础题：设计 ChartQA 的 CoT 模板</h3>
+<p><strong>题目</strong>：你正在构建一个分析股票 K 线图的 Agent。直接询问“哪天的波动最大？”效果不佳。请设计一个结构化的 CoT Prompt，引导模型正确读取数据并计算。</p>
+<p><strong>要求</strong>：</p>
+<ol>
+<li>包含“视觉去渲染化”步骤。</li>
+<li>包含“坐标轴校准”步骤。</li>
+<li>包含“验算”步骤。</li>
+</ol>
+<details>
+<summary><b>参考答案（点击展开）</b></summary>
+<p><strong>Prompt 模板示例：</strong></p>
+<div class="codehilite"><pre><span></span><code>请按照以下步骤分析这张 K 线图，不要直接给出结论：
+
+<span class="gu">### Step 1: 坐标轴与图例校准 (Axis Calibration)</span>
+
+<span class="k">-</span><span class="w"> </span><span class="gs">**X 轴范围**</span>：识别 X 轴的起始日期和结束日期，以及刻度间隔（如：每周、每月）。
+<span class="k">-</span><span class="w"> </span><span class="gs">**Y 轴刻度**</span>：识别 Y 轴（价格）的最小值、最大值和单位。
+<span class="k">-</span><span class="w"> </span><span class="gs">**图例识别**</span>：确认哪种颜色代表“收盘价”，哪种线代表“均线”。
+
+<span class="gu">### Step 2: 视觉数据采样 (Visual Sampling)</span>
+
+<span class="k">-</span><span class="w"> </span>浏览全图，找出看起来实体（Body）或影线（Shadow）最长的 3 根 K 线。
+<span class="k">-</span><span class="w"> </span>对于这 3 个候选对象，估算它们的具体数值：
+<span class="w">  </span><span class="k">-</span><span class="w"> </span>Candidate A (Date: ...): High=..., Low=...
+<span class="w">  </span><span class="k">-</span><span class="w"> </span>Candidate B (Date: ...): High=..., Low=...
+<span class="w">  </span><span class="k">-</span><span class="w"> </span>Candidate C (Date: ...): High=..., Low=...
+
+<span class="gu">### Step 3: 差异计算 (Calculation)</span>
+
+<span class="k">-</span><span class="w"> </span>对于每个候选对象，计算 <span class="sb">`Volatility = High - Low`</span>。
+<span class="k">-</span><span class="w"> </span>列出计算过程：
+<span class="w">  </span><span class="k">-</span><span class="w"> </span>A: ...
+<span class="w">  </span><span class="k">-</span><span class="w"> </span>B: ...
+<span class="w">  </span><span class="k">-</span><span class="w"> </span>C: ...
+
+<span class="gu">### Step 4: 验证与结论 (Verify &amp; Conclude)</span>
+
+<span class="k">-</span><span class="w"> </span>再次检查计算出的最大波动值在 Y 轴上的视觉高度是否合理（比如，计算结果是 100，但在图中看起来只有 50 的刻度跨度，那就是读错了）。
+<span class="k">-</span><span class="w"> </span>输出最终答案：波动最大的是 [Date]，波动幅度为 [Value]。
+</code></pre></div>
+
+</details>
+<hr />
+<h3 id="rlvr">进阶题：构建几何题的 RLVR 奖励函数</h3>
+<p><strong>题目</strong>：你有一个包含 50k 道平面几何题的数据集（图片 + 问题 + 答案数值）。你想微调一个模型，不仅让它做对，还要让它学会<strong>严谨的证明过程</strong>。
+请设计一个奖励函数 $R_{total}$，它由哪几部分组成？如何防止模型“猜对答案”但过程胡说八道？</p>
+<p><strong>提示</strong>：利用 Python 的 SymPy 库进行过程验证。</p>
+<details>
+<summary><b>参考答案（点击展开）</b></summary>
+<p><strong>奖励函数设计方案：</strong></p>
+<p>$$R_{total} = w_1 \cdot R_{parse} + w_2 \cdot R_{logic} + w_3 \cdot R_{ans}$$</p>
+<ol>
+<li>
+<p><strong>$R_{parse}$ (解析奖励 / 格式奖励)</strong>:</p>
+<ul>
+<li>要求模型将图中的几何条件转化为形式化代码（如 GeoGebra 格式或 Python 定义）。</li>
+<li><em>判定</em>：如果是三角形，三个角的变量和是否为 180？如果是直角，是否定义了 90 度？</li>
+<li><em>目的</em>：确保模型“看对”了图形结构。</li>
+</ul>
+</li>
+<li>
+<p><strong>$R_{logic}$ (逻辑一致性奖励 - 核心)</strong>:</p>
+<ul>
+<li>要求模型输出推理步骤时，每一步都必须引用定理。</li>
+<li><em>黑盒验证法</em>：将模型生成的中间变量值（如“边长 AB = 5”）代入几何约束求解器。如果中间值与已知条件（如“斜边=10”）产生矛盾（$5^2 + x^2 \neq 10^2$），则给予惩罚。</li>
+<li>这能防止“幻觉推理”——即过程数字全是编的，只是最后凑出了答案。</li>
+</ul>
+</li>
+<li>
+<p><strong>$R_{ans}$ (最终答案奖励)</strong>:</p>
+<ul>
+<li>与 Ground Truth 比对数值。</li>
+<li><em>技巧</em>：对于无理数（如 $\sqrt{2}$），允许一定的浮点误差，或者要求输出根号表达式。</li>
+</ul>
+</li>
+</ol>
+<p><strong>防作弊机制</strong>：</p>
+<ul>
+<li>如果 $R_{ans}$ 正确但 $R_{logic}$ 极低（过程自相矛盾），则将 $R_{total}$ 强制置零。这被称为 <strong>"Reasoning Consistency Gating"</strong>。</li>
+</ul>
+</details>
+<hr />
+<h3 id="agent">挑战题：多模态 Agent 的“死锁”解除</h3>
+<p><strong>题目</strong>：一个 GUI Agent 正在操作网页订票。它进入了 <strong>"Look-Act loop"</strong> 的死循环：</p>
+<ol>
+<li>看页面 -&gt; 觉得该点“提交” -&gt; 点击。</li>
+<li>看页面 -&gt; 页面没变（可能是网速慢，也可能是表单填错了） -&gt; 觉得该点“提交” -&gt; 点击。</li>
+<li>...无限循环。</li>
+</ol>
+<p>请设计一种基于 <strong>Vision-CoT</strong> 的机制来检测并打破这种死锁。</p>
+<details>
+<summary><b>参考答案（点击展开）</b></summary>
+<p><strong>解决方案：基于视觉记忆的差异检测 (Visual Memory Difference Check)</strong></p>
+<ol>
+<li>
+<p><strong>引入状态记忆 (State Memory)</strong>:</p>
+<ul>
+<li>Agent 维护一个最近 $k$ 步的 <code>(Observation_Image, Action)</code> 队列。</li>
+</ul>
+</li>
+<li>
+<p><strong>CoT 增强：反思步骤 (Reflection Step)</strong>:</p>
+<ul>
+<li>在每次生成 Action 之前，强制模型回答：“当前页面状态与上一步的页面状态有什么区别？”</li>
+<li>计算当前截图与上一帧截图的 <strong>SSIM (结构相似性)</strong> 或 <strong>Pixel Diff</strong>。</li>
+</ul>
+</li>
+<li>
+<p><strong>死锁检测策略</strong>:</p>
+<ul>
+<li>如果 <code>Action == Previous_Action</code> <strong>且</strong> <code>Image_Diff &lt; Threshold</code>（页面没变）：<ul>
+<li>触发 <strong>Deadlock Detected</strong> 信号。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>打破死锁的行动 (Breakout Policy)</strong>:</p>
+<ul>
+<li>强制模型切换策略。</li>
+<li><em>Prompt 注入</em>：“你似乎陷入了循环。页面没有响应你的点击。请检查：1. 是否有红色的错误提示文字出现？ 2. 按钮是否处于灰色（不可点）状态？ 3. 尝试刷新页面或点击空白处。”</li>
+</ul>
+</li>
+<li>
+<p><strong>视觉关注点转移</strong>:</p>
+<ul>
+<li>使用 Crop 机制，强制模型去“看”通常显示错误信息的区域（如输入框下方或顶部 Banner），而不是只盯着“提交”按钮。</li>
+</ul>
+</li>
+</ol>
+</details>
+<hr />
+<h2 id="99">9.9 延伸阅读</h2>
+<ul>
+<li><strong>Seed-Bench &amp; Seed-VL</strong>: 深入理解 Interleaved Data 训练对时序推理的重要性。</li>
+<li><strong>MMMU Benchmark</strong>: 阅读其 Technical Report，了解专家级多模态任务的分类。</li>
+<li><strong>Set-of-Marks (SoM) Prompting</strong>: 必读论文，无需训练即可提升定位能力的低成本方案。</li>
+<li><strong>Prismatic VLMs</strong>: 研究如何处理高分辨率图像切片与 Token 效率的平衡。</li>
+</ul>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter8.html" class="nav-link prev">← Chapter 8｜Tool Calling：从函数调用到可靠 Agent 的工具协议</a><a href="chapter10.html" class="nav-link next">Chapter 10｜Web Search 与文档 RAG：边想边搜、证据组织与引用 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

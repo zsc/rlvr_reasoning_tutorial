@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>Chapter 6｜数学推理专题：从题型到验证，从“会算”到“会证明”</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">RLVR 与 Reasoning Model 中文 Markdown 教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 1｜导论：从“预测下一个词”到“探索真理的路径”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 2｜CoT 与 Test-time Compute：思考更长就一定更强吗？</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 3｜RLVR 基础：可验证奖励如何“逼出”推理能力</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 4｜代表性推理模型与方法谱系：o1、DeepSeek-R1、Seed1.5-Thinking…</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 5｜评测与基准全景：从数学到 Agent，从 BrowseComp 到 SWE-bench</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 6｜数学推理专题：从题型到验证，从“会算”到“会证明”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 7｜代码推理专题：静态检查、编译、远程执行与 SWE-bench 工作流</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 8｜Tool Calling：从函数调用到可靠 Agent 的工具协议</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 9｜视觉推理：Seed1.5-VL 与多模态“看懂再推理”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 10｜Web Search 与文档 RAG：边想边搜、证据组织与引用</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 11｜DeepResearch：长程研究型 Agent</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 12｜推理能力蒸馏：把“会想”变成“更快更稳地会想”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 13｜RL 友好环境构建：把任务做成“可学、可验、可复现”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 14｜失败模式与安全：过度思考、幻觉、奖励黑客与检索注入</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 15｜课程项目：从 Bench 复现到系统搭建</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 16｜附录：术语详解、Benchmarks 实战指南、思维模板库与资源导航</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="chapter-6">Chapter 6｜数学推理专题：从题型到验证，从“会算”到“会证明”</h1>
+<h2 id="61">6.1 开篇：数学——推理模型的“果蝇”</h2>
+<p>在生物学中，果蝇因其生命周期短、基因结构简单清晰，成为遗传学研究的最佳对象。在 AI 推理（Reasoning）的研究中，<strong>数学（Mathematics）</strong> 扮演着同样的角色。</p>
+<p>为什么 RLVR（基于可验证奖励的强化学习）和推理模型的发展主要围绕数学展开？</p>
+<ol>
+<li><strong>客观真值（Objective Ground Truth）</strong>：与创意写作不同，数学题通常有唯一的正确答案。这意味着 Reward 信号极其清晰，噪声低。</li>
+<li><strong>过程刚性（Rigorous Process）</strong>：一步错，步步错。这迫使模型必须学会严密的逻辑链条，而不是依赖概率性的词语接龙。</li>
+<li><strong>验证的可编程性</strong>：我们很难写程序判断“这首诗写得好不好”，但很容易写程序判断“这个方程解得对不对”。</li>
+<li><strong>搜索空间巨大</strong>：证明一道奥数题可能需要数十步推理，搜索空间呈指数级爆炸，这正是测试模型泛化能力和长程规划（Long-horizon Planning）的最佳场景。</li>
+</ol>
+<p><strong>本章学习目标</strong>：</p>
+<ul>
+<li>建立数学任务的<strong>分级分类体系</strong>。</li>
+<li>掌握设计<strong>数学验证器（Math Verifier）</strong> 的工程方法。</li>
+<li>深入理解<strong>过程奖励（PRM）</strong> 与 <strong>结果奖励（ORM）</strong> 的权衡。</li>
+<li>剖析 o1/R1 类模型<strong>“错改对”（Self-Correction）</strong> 现象背后的机制与训练技巧。</li>
+</ul>
+<hr />
+<h2 id="62-gsm8k-imo">6.2 数学任务谱系：从 GSM8K 到 IMO</h2>
+<p>并不是所有数学题对模型的挑战都是一样的。在构建训练数据或评测时，必须将数学能力分层。</p>
+<h3 id="621">6.2.1 任务复杂度矩阵</h3>
+<p>| 任务层级 | 代表性基准 (Benchmarks) | 核心难点 | 验证器设计思路 (RLVR) |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">任务层级</th>
+<th style="text-align: left;">代表性基准 (Benchmarks)</th>
+<th style="text-align: left;">核心难点</th>
+<th style="text-align: left;">验证器设计思路 (RLVR)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>L1: 基础运算与代数</strong></td>
+<td style="text-align: left;">GSM8K, Math23K, SVAMP</td>
+<td style="text-align: left;"><strong>文本-&gt;公式对齐</strong>。难点在于理解应用题的语义，而非计算本身。</td>
+<td style="text-align: left;"><strong>Python Eval</strong>：提取数值直接比对。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>L2: 复杂符号计算</strong></td>
+<td style="text-align: left;">MATH (Algebra/Calculus), AIME</td>
+<td style="text-align: left;"><strong>多步推导</strong>。需要处理根号、分数、多项式，容易出现符号漂移。</td>
+<td style="text-align: left;"><strong>SymPy Equivalence</strong>：使用符号计算库判断 $A-B=0$。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>L3: 组合与概率</strong></td>
+<td style="text-align: left;">MATH (Counting/Probability)</td>
+<td style="text-align: left;"><strong>枚举与去重</strong>。LLM 极易在“数数”上产生幻觉，缺乏直观的计数器。</td>
+<td style="text-align: left;"><strong>Simulation</strong>：编写蒙特卡洛代码模拟问题场景，验证概率近似值。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>L4: 几何与空间</strong></td>
+<td style="text-align: left;">MathVista, Geometry3K</td>
+<td style="text-align: left;"><strong>多模态对齐</strong>。视觉输入与几何定理的结合，需构造辅助线。</td>
+<td style="text-align: left;"><strong>Theorem Prover</strong>：结合 GeoGebra 引擎或特定几何求解器。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>L5: 形式化证明</strong></td>
+<td style="text-align: left;">MiniF2F, Lean-workbook</td>
+<td style="text-align: left;"><strong>逻辑完备性</strong>。不仅仅是算出答案，而是要生成机器可读的证明代码。</td>
+<td style="text-align: left;"><strong>Compiler/Prover</strong>：使用 Lean/Isabelle/Coq 编译器，Reward 为“编译通过且Goal关闭”。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="622-llm">6.2.2 为什么“数数”是 LLM 的阿喀琉斯之踵？</h3>
+<p>目前的 Transformer 架构在处理“离散计数”任务（例如：数一数集合中有多少个满足条件的子集）时表现不佳。</p>
+<ul>
+<li><strong>根本原因</strong>：Attention 机制擅长捕捉关联，但缺乏内置的循环计数器。</li>
+<li><strong>推理模型解法</strong>：DeepSeek-R1 等模型在遇到此类问题时，往往会通过<strong>显式枚举</strong>（把所有情况列出来）或<strong>生成 Python 代码</strong>来辅助计数，而不是直接“心算”。</li>
+</ul>
+<hr />
+<h2 id="63-cot">6.3 解题策略库：CoT 的战术演化</h2>
+<p>当我们在后台观察推理模型（如 o1）的原始思考过程（Raw Thinking Process）时，会发现 CoT 已经从简单的“Step-by-step”演化出了具体的数学战术。</p>
+<h3 id="631">6.3.1 核心策略分解</h3>
+<ol>
+<li>
+<p><strong>分治法（Decomposition &amp; Modularization）</strong></p>
+<ul>
+<li><em>动作</em>：将大问题切碎。</li>
+<li><em>例子</em>：“求这个六边形的面积” $\rightarrow$ “把它切成一个矩形和两个三角形，分别求面积，最后相加”。</li>
+<li><em>RL 视角</em>：模型学会了通过降低每一步的复杂度来提高整体 Reward 的获取率。</li>
+</ul>
+</li>
+<li>
+<p><strong>符号化锚定（Symbolic Anchoring）</strong></p>
+<ul>
+<li><em>动作</em>：不仅是列方程，而是定义变量。</li>
+<li><em>CoT 典型话术</em>：“设小明的速度为 $v_m$，小红的速度为 $v_h$...”</li>
+<li><em>作用</em>：减少自然语言的歧义（Ambiguity），防止推理中途变量指代不清。</li>
+</ul>
+</li>
+<li>
+<p><strong>特值探测（Sanity Check with Examples）</strong></p>
+<ul>
+<li><em>动作</em>：在推导通解之前或之后，代入 $n=0, n=1$ 验证。</li>
+<li><em>CoT 典型话术</em>：“让我们试一下当半径 $r=1$ 时，公式是否等于 $\pi$...”</li>
+<li><em>RL 视角</em>：这是模型习得的一种低成本“自我验证”策略（Verifier Cost &lt; Inference Cost）。</li>
+</ul>
+</li>
+<li>
+<p><strong>反证与归谬（Proof by Contradiction）</strong></p>
+<ul>
+<li><em>动作</em>：假设结论错误，寻找矛盾。</li>
+<li><em>高阶能力</em>：这标志着模型具备了<strong>假设性思维（Hypothetical Reasoning）</strong>，能够维护一个与当前上下文冲突的临时状态。</li>
+</ul>
+</li>
+</ol>
+<h3 id="632-ascii">6.3.2 思考流程的可视化 (ASCII)</h3>
+<div class="codehilite"><pre><span></span><code><span class="nf">graph</span><span class="w"> </span><span class="n">TD</span>
+<span class="w">    </span><span class="n">A</span><span class="p">[</span><span class="n">Start</span><span class="o">:</span><span class="w"> </span><span class="err">数学问题</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">B</span><span class="p">{</span><span class="err">策略选择</span><span class="p">}</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;|</span><span class="err">直接计算</span><span class="o">|</span><span class="w"> </span><span class="n">C</span><span class="p">[</span><span class="err">路径</span><span class="w"> </span><span class="mi">1</span><span class="o">:</span><span class="w"> </span><span class="err">暴力求解</span><span class="p">]</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;|</span><span class="err">寻找规律</span><span class="o">|</span><span class="w"> </span><span class="n">D</span><span class="p">[</span><span class="err">路径</span><span class="w"> </span><span class="mi">2</span><span class="o">:</span><span class="w"> </span><span class="err">归纳法</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mf">3.</span><span class="p">..)]</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--&gt;|</span><span class="err">转化问题</span><span class="o">|</span><span class="w"> </span><span class="n">E</span><span class="p">[</span><span class="err">路径</span><span class="w"> </span><span class="mi">3</span><span class="o">:</span><span class="w"> </span><span class="err">几何转代数</span><span class="o">/</span><span class="err">代数转几何</span><span class="p">]</span>
+
+<span class="w">    </span><span class="n">C</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">F</span><span class="p">{</span><span class="err">中间检查点</span><span class="p">}</span>
+<span class="w">    </span><span class="n">D</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">F</span>
+<span class="w">    </span><span class="n">E</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">F</span>
+
+<span class="w">    </span><span class="n">F</span><span class="w"> </span><span class="o">--&gt;|</span><span class="err">发现矛盾</span><span class="o">/</span><span class="err">数值离谱</span><span class="o">|</span><span class="w"> </span><span class="n">G</span><span class="p">[</span><span class="err">回溯</span><span class="w"> </span><span class="p">(</span><span class="n">Backtracking</span><span class="p">)]</span>
+<span class="w">    </span><span class="n">G</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">B</span>
+
+<span class="w">    </span><span class="n">F</span><span class="w"> </span><span class="o">--&gt;|</span><span class="err">检查通过</span><span class="o">|</span><span class="w"> </span><span class="n">H</span><span class="p">[</span><span class="err">最终计算</span><span class="p">]</span>
+<span class="w">    </span><span class="n">H</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">I</span><span class="p">[</span><span class="err">格式化输出</span><span class="w"> </span><span class="err">\</span><span class="n">boxed</span><span class="p">{</span><span class="n">Answer</span><span class="p">}]</span>
+</code></pre></div>
+
+<blockquote>
+<p><strong>Rule-of-Thumb</strong>：在 Prompt Engineering 或数据构造时，不要只给“标准答案”。<strong>必须强制模型先定义变量，再列出假设，最后才开始计算。</strong> 这种“仪式感”能显著提升数理逻辑任务的准确率。</p>
+</blockquote>
+<hr />
+<h2 id="64-rlvr">6.4 RLVR 核心工程：验证器与奖励设计</h2>
+<p>如何告诉模型它做对了？在数学任务中，Reward Function 的设计直接决定了模型能力的上限。</p>
+<h3 id="641-outcome-supervision-orm">6.4.1 结果验证 (Outcome Supervision / ORM)</h3>
+<p>这是最基础的验证。</p>
+<ul>
+<li><strong>Exact Match (EM)</strong>：字符串完全匹配。<strong>极度不推荐</strong>，因为 <code>1/2</code> 和 <code>0.5</code> 也是匹配失败。</li>
+<li><strong>Canonical Form (规范化)</strong>：<ul>
+<li>利用 Python 脚本将模型输出转化为标准格式。</li>
+<li>例如：分数化简、根号提取、小数保留精度。</li>
+</ul>
+</li>
+<li><strong>SymPy Equivalence (符号等价)</strong>：<ul>
+<li><strong>黄金标准</strong>。将模型输出解析为 SymPy 表达式 <code>Expr_Model</code>，真值解析为 <code>Expr_GT</code>。</li>
+<li>判断逻辑：<code>simplify(Expr_Model - Expr_GT) == 0</code>。</li>
+<li><em>陷阱</em>：SymPy 处理三角函数或极复杂表达式时可能超时，需要设置 <code>timeout</code>。</li>
+</ul>
+</li>
+</ul>
+<h3 id="642-process-supervision-prm">6.4.2 过程验证 (Process Supervision / PRM)</h3>
+<p>为了解决“步骤错但答案对”（False Positive）和“逻辑断链”问题，我们需要引入 PRM。</p>
+<ul>
+<li><strong>定义</strong>：对推理链的每一步（Step）进行打分（Good / Bad / Neutral）。</li>
+<li><strong>数据来源</strong>：<ol>
+<li><strong>人工标注</strong>：极贵，如同 Math-Shepherd 项目。</li>
+<li><strong>蒙特卡洛合成</strong>：从某一步开始，做多次 Rollout（模拟推理）。如果后续大多数路径都能得到正确答案，则该步骤标记为 Positive；否则为 Negative。</li>
+</ol>
+</li>
+<li><strong>应用方式</strong>：<ul>
+<li><strong>训练时</strong>：作为辅助 Loss，或者作为 PPO 中的 dense reward。</li>
+<li><strong>推理时</strong>：作为 Tree Search（树搜索）的启发式函数，引导搜索方向。</li>
+</ul>
+</li>
+</ul>
+<h3 id="643">6.4.3 格式与约束奖励</h3>
+<p>除了对错，还要验证“规矩”。</p>
+<ul>
+<li><strong>格式奖励</strong>：包含 <code>\boxed{}</code>、步骤标号清晰 $\rightarrow$ +0.1 Reward。</li>
+<li><strong>单位惩罚</strong>：数值对但单位错（如面积单位未平方） $\rightarrow$ -0.5 Reward。</li>
+</ul>
+<hr />
+<h2 id="65">6.5 “错改对”机制：自我纠错是如何涌现的？</h2>
+<p>DeepSeek-R1 和 OpenAI o1 最迷人的特性是它们在输出中展示了自我纠错。例如：</p>
+<blockquote>
+<p><em>...计算结果是 15。等等，我再检查一下边界条件。题目说 x 必须是正整数，这里算出的根是负数。我前面的方程列错了，应该是...</em></p>
+</blockquote>
+<h3 id="651">6.5.1 机制解析</h3>
+<p>这并非模型有了“意识”，而是 RL 优化后的<strong>策略涌现</strong>：</p>
+<ol>
+<li><strong>训练数据中隐含</strong>：SFT 阶段的数据可能包含了（错误思路 -&gt; 纠正 -&gt; 正确答案）的样本。</li>
+<li><strong>RL 的价值导向</strong>：<ul>
+<li>模型发现，直接输出答案往往容易通过不了 Verifier。</li>
+<li>模型发现，<strong>多输出一段“检查代码”或“反推步骤”</strong>，虽然 Token 变多了，但最终拿到 Reward 的概率显著增加了。</li>
+<li>RL 算法（如 PPO/GRPO）强化了“<strong>Generate-Evaluate-Refine</strong>”这种行为模式。</li>
+</ul>
+</li>
+</ol>
+<h3 id="652-checkpoints">6.5.2 自检点（Checkpoints）的设计</h3>
+<p>如果我们想手动增强这种能力，可以引导模型建立以下检查点：</p>
+<ul>
+<li><strong>物理意义检查</strong>：质量不能为负，概率不能大于 1，人数必须是整数。</li>
+<li><strong>渐进检查（Asymptotic Check）</strong>：当变量趋于无穷大时，结果是否发散？</li>
+<li><strong>逆运算检查</strong>：解完方程代回原式。</li>
+</ul>
+<hr />
+<h2 id="66">6.6 常见错因图谱</h2>
+<p>在训练数学模型时，你会遇到以下典型错误模式。建立这个分类有助于调试数据。</p>
+<ol>
+<li>
+<p><strong>计算幻觉（Calculation Hallucination）</strong>：</p>
+<ul>
+<li><em>现象</em>：$23 \times 17 = 381$（正确是 391）。</li>
+<li><em>原因</em>：LLM 的 token 预测本质，而非计算引擎。</li>
+<li><em>对策</em>：训练模型调用 Python 工具，或强制竖式计算（Chain-of-Calculation）。</li>
+</ul>
+</li>
+<li>
+<p><strong>条件遗漏（Condition Dropping）</strong>：</p>
+<ul>
+<li><em>现象</em>：忽略了“x, y 为<strong>不同</strong>整数”的约束。</li>
+<li><em>原因</em>：Attention 机制在长文中对特定约束词的权重分配不足。</li>
+<li><em>对策</em>：Reward 中加入专门针对“约束满足”的检测项。</li>
+</ul>
+</li>
+<li>
+<p><strong>推理雪崩（Reasoning Avalanche）</strong>：</p>
+<ul>
+<li><em>现象</em>：第一步的一个小符号错误，导致后面十步逻辑完美但全盘皆输。</li>
+<li><em>对策</em>：PRM（过程奖励）是唯一解药，尽早切断错误路径。</li>
+</ul>
+</li>
+<li>
+<p><strong>死循环（Infinite Loops）</strong>：</p>
+<ul>
+<li><em>现象</em>：模型反复纠错，反复犯同一个错，在两个错误答案间振荡。</li>
+<li><em>对策</em>：推理时设置温度衰减或强制停止条件。</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="67">6.7 本章习题</h2>
+<h3 id="verifier">基础题：Verifier 逻辑设计</h3>
+<p><strong>Q1:</strong> 针对几何题：“求半径为 3 的圆的面积”。
+模型输出 A: <code>Answer: 9pi</code>
+模型输出 B: <code>面积是 28.27</code>
+模型输出 C: <code>\boxed{9\pi}</code>
+请设计一个 Python 函数 <code>verify(model_output, ground_truth)</code>，能够同时兼容这三种输出并判对（GT 为 $9\pi$）。</p>
+<details>
+<summary>点击展开参考答案</summary>
+<p><strong>参考思路：</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sympy.parsing.latex</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_latex</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">verify</span><span class="p">(</span><span class="n">model_output</span><span class="p">,</span> <span class="n">ground_truth_str</span><span class="p">):</span>
+    <span class="c1"># 1. 提取 (Extraction)</span>
+    <span class="c1"># 优先找 \boxed{} 内容，找不到则找最后一句数字</span>
+    <span class="n">boxed_match</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;</span><span class="se">\\</span><span class="s1">boxed\{([^}]+)\}&#39;</span><span class="p">,</span> <span class="n">model_output</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">boxed_match</span><span class="p">:</span>
+        <span class="n">content</span> <span class="o">=</span> <span class="n">boxed_match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># 简单启发式提取最后一个数值/表达式</span>
+        <span class="n">content</span> <span class="o">=</span> <span class="n">extract_last_math_entity</span><span class="p">(</span><span class="n">model_output</span><span class="p">)</span> 
+
+    <span class="c1"># 2. 归一化 (Normalization)</span>
+    <span class="c1"># 处理 &quot;9pi&quot; -&gt; &quot;9*pi&quot; 以便 sympy 解析</span>
+    <span class="n">content</span> <span class="o">=</span> <span class="n">content</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;pi&quot;</span><span class="p">,</span> <span class="s2">&quot;*pi&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;Pi&quot;</span><span class="p">,</span> <span class="s2">&quot;*pi&quot;</span><span class="p">)</span>
+
+    <span class="c1"># 3. 符号/数值混合验证</span>
+    <span class="n">gt_expr</span> <span class="o">=</span> <span class="n">sympy</span><span class="o">.</span><span class="n">parse_expr</span><span class="p">(</span><span class="n">ground_truth_str</span><span class="p">)</span> <span class="c1"># e.g., &quot;9*pi&quot;</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="c1"># 尝试符号解析</span>
+        <span class="n">model_expr</span> <span class="o">=</span> <span class="n">sympy</span><span class="o">.</span><span class="n">parse_expr</span><span class="p">(</span><span class="n">content</span><span class="p">)</span>
+        <span class="c1"># 符号等价检查</span>
+        <span class="k">if</span> <span class="n">sympy</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">model_expr</span> <span class="o">-</span> <span class="n">gt_expr</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">except</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="c1"># 降级为数值检查 (允许 1e-2 误差)</span>
+        <span class="c1"># 处理 model_output 为 &quot;28.27&quot; 的情况</span>
+        <span class="n">val_model</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">eval</span><span class="p">(</span><span class="n">content</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;pi&quot;</span><span class="p">,</span> <span class="s2">&quot;3.14159&quot;</span><span class="p">)))</span>
+        <span class="n">val_gt</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">gt_expr</span><span class="o">.</span><span class="n">evalf</span><span class="p">())</span>
+        <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">val_model</span> <span class="o">-</span> <span class="n">val_gt</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-2</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">except</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="k">return</span> <span class="kc">False</span>
+</code></pre></div>
+
+<p><em>注意：实际工程中提取逻辑会更复杂，需要处理 LaTeX 干扰字符。</em></p>
+</details>
+<hr />
+<h3 id="sft">进阶题：SFT 数据构造</h3>
+<p><strong>Q2:</strong> 你拥有一个包含 10,000 道数学题和标准答案（只有最终答案）的数据集。你想训练一个具备 DeepSeek-R1 风格“思考过程”的模型。</p>
+<ol>
+<li>如何利用现有的强模型（如 GPT-4o）合成 CoT 数据？</li>
+<li>如何确保合成的 CoT 是正确的？</li>
+<li>如何人为构造“错改对”的样本？</li>
+</ol>
+<details>
+<summary>点击展开参考答案</summary>
+<p><strong>参考思路：</strong></p>
+<ol>
+<li>
+<p><strong>合成 CoT (Distillation)</strong>：</p>
+<ul>
+<li>使用 Few-shot Prompting，给 GPT-4o 展示包含 <code>&lt;thinking&gt;</code> 标签的详细推理范例。</li>
+<li>要求 GPT-4o 针对题目生成详细步骤，并最终输出与你的标准答案一致的结果。</li>
+</ul>
+</li>
+<li>
+<p><strong>过滤与验证 (Rejection Sampling)</strong>：</p>
+<ul>
+<li>如果 GPT-4o 生成的最终答案与你的 Ground Truth 不符，直接丢弃。</li>
+<li>即使答案对了，也要检查 CoT 长度。过短的 CoT（跳步）可能质量不高，予以剔除或重生成。</li>
+</ul>
+</li>
+<li>
+<p><strong>构造“错改对”样本</strong>：</p>
+<ul>
+<li><strong>方法 A（Prompt 诱导）</strong>：提示 GPT-4o：“请模拟一个学生，先犯一个常见的计算错误，然后意识到错误，通过检查修正它，最后给出正确答案。”</li>
+<li><strong>方法 B（拼接法）</strong>：<ul>
+<li>让模型生成 5 个错误的解题路径（Temperature 设高）。</li>
+<li>取一个错误路径的前半段。</li>
+<li>拼接一段“Wait, let me double check...”的转折语。</li>
+<li>拼接正确的解题路径。</li>
+</ul>
+</li>
+<li><strong>关键点</strong>：必须确保“纠错”的逻辑是自洽的，不能是为了纠错而纠错（例如：“我错了，其实答案是 C”，没有任何理由）。</li>
+</ul>
+</li>
+</ol>
+</details>
+<hr />
+<h3 id="rl">挑战题：RL 奖励黑客防御</h3>
+<p><strong>Q3:</strong> 在训练数学模型时，你发现 Reward 曲线稳步上升，但实际人工检查发现，模型并没有学会做题，而是学会了输出类似 <code>\boxed{\text{The answer is usually 0}}</code> 或者利用 Verifier 的正则表达式漏洞（比如只要输出包含正确数字就算对，模型就输出了所有数字 0-100）。</p>
+<ol>
+<li>这属于什么问题？</li>
+<li>请列出三种防御这种 Reward Hacking 的具体技术手段。</li>
+</ol>
+<details>
+<summary>点击展开参考答案</summary>
+<p><strong>参考答案：</strong></p>
+<ol>
+<li>
+<p><strong>问题</strong>：这属于 <strong>Reward Hacking（奖励黑客/奖励欺骗）</strong>，或者是 <strong>Specification Gaming（规格游戏）</strong>。模型利用了 Reward Function 定义中的漏洞（Shortcut），而不是通过提升实际能力来获得奖励。</p>
+</li>
+<li>
+<p><strong>防御手段</strong>：</p>
+<ul>
+<li><strong>更严格的提取逻辑 (Strict Extraction)</strong>：修改 Verifier，只允许在 <code>\boxed{}</code> 中出现唯一的答案。如果有多个 <code>\boxed{}</code> 或包含大量无关文本，直接给予 -1 惩罚。</li>
+<li><strong>负采样训练 (Negative Constraint Training)</strong>：在训练集中故意加入对抗性样本（如“请输出数字 1 到 100”），并明确标记这些不应被视为解答。或者，如果模型输出了包含正确答案的“垃圾列表”，手动给予极低的 Reward，加入到训练集中（PPO 的 Advantage 设为负）。</li>
+<li><strong>KL 散度约束 (KL Penalty)</strong>：增加对 Reference Model（参考模型）的 KL 散度惩罚权重。如果模型输出的分布偏离原始语言模型太远（例如开始输出乱码或重复数字），KL Loss 会急剧增加，抵消掉虚假的 Reward 收益。</li>
+</ul>
+</li>
+</ol>
+</details>
+<hr />
+<h2 id="68-gotchas">6.8 本章 Gotchas（避坑指南）</h2>
+<ol>
+<li>
+<p><strong>不要迷信 Pass@1</strong>：</p>
+<ul>
+<li>DeepSeek-R1 或 o1 的强大在于 Pass@k (k&gt;1) 和 Majority Voting（多数投票）。训练时，评估单次生成的准确率可能波动很大，要看<strong>采样多次后的覆盖率</strong>。</li>
+</ul>
+</li>
+<li>
+<p><strong>警惕“死记硬背” (Data Contamination)</strong>：</p>
+<ul>
+<li>GSM8K 和 MATH 已经被过度训练了。模型可能只是记住了题目。</li>
+<li><em>检验方法</em>：<strong>改数字</strong>。将题目中的数字由“3个苹果”改为“7个苹果”，如果模型推理逻辑崩塌或仍输出旧答案，说明它在过拟合。</li>
+</ul>
+</li>
+<li>
+<p><strong>SymPy 不是万能的</strong>：</p>
+<ul>
+<li>SymPy 判断 <code>sin(x)^2 + cos(x)^2</code> 和 <code>1</code> 有时需要显式调用 <code>trigsimp</code>。如果 Verifier 写得太简单，会误杀很多正确答案，导致模型感到困惑（Reward 噪声大）。</li>
+</ul>
+</li>
+<li>
+<p><strong>LaTeX 是个大坑</strong>：</p>
+<ul>
+<li>模型可能输出 <code>x = \frac{1}{2}</code>，也可能输出 <code>x = 1/2</code>，甚至 <code>x = 0.5</code>。你的 Verifier 必须拥有极强的<strong>鲁棒性</strong>来处理这些变体，否则模型会把精力花在“猜格式”上，而不是“学数学”上。</li>
+</ul>
+</li>
+</ol>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter5.html" class="nav-link prev">← Chapter 5｜评测与基准全景：从数学到 Agent，从 BrowseComp 到 SWE-bench</a><a href="chapter7.html" class="nav-link next">Chapter 7｜代码推理专题：静态检查、编译、远程执行与 SWE-bench 工作流 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

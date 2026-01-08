@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>Chapter 11｜DeepResearch：长程研究型 Agent</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">RLVR 与 Reasoning Model 中文 Markdown 教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 1｜导论：从“预测下一个词”到“探索真理的路径”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 2｜CoT 与 Test-time Compute：思考更长就一定更强吗？</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 3｜RLVR 基础：可验证奖励如何“逼出”推理能力</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 4｜代表性推理模型与方法谱系：o1、DeepSeek-R1、Seed1.5-Thinking…</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 5｜评测与基准全景：从数学到 Agent，从 BrowseComp 到 SWE-bench</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 6｜数学推理专题：从题型到验证，从“会算”到“会证明”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 7｜代码推理专题：静态检查、编译、远程执行与 SWE-bench 工作流</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 8｜Tool Calling：从函数调用到可靠 Agent 的工具协议</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 9｜视觉推理：Seed1.5-VL 与多模态“看懂再推理”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 10｜Web Search 与文档 RAG：边想边搜、证据组织与引用</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 11｜DeepResearch：长程研究型 Agent</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 12｜推理能力蒸馏：把“会想”变成“更快更稳地会想”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 13｜RL 友好环境构建：把任务做成“可学、可验、可复现”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 14｜失败模式与安全：过度思考、幻觉、奖励黑客与检索注入</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 15｜课程项目：从 Bench 复现到系统搭建</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 16｜附录：术语详解、Benchmarks 实战指南、思维模板库与资源导航</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="chapter-11deepresearch-agent">Chapter 11｜DeepResearch：长程研究型 Agent</h1>
+<h2 id="1">1. 开篇：从“一次性搜索”到“在非确定性环境中寻找答案”</h2>
+<p>普通的 RAG（检索增强生成）解决的是“开卷考试”问题：答案就在某几段文档里，检索到了就能答对。而 <strong>DeepResearch（深度研究）</strong> 解决的是“撰写综述”或“情报分析”问题：答案分散在互联网的各个角落，充满了噪音、冲突和断头路。</p>
+<p>在 DeepResearch 中，Agent 不再是一个简单的“问答机”，而是一个<strong>能够自主管理时间、算力和注意力资源的探索者</strong>。它需要在数分钟甚至数小时内，执行数十次甚至上百次搜索、浏览、阅读和筛选操作，最终合成一份包含多源证据、逻辑严密的长篇报告。</p>
+<p><strong>本章学习目标</strong>：</p>
+<ol>
+<li><strong>架构设计</strong>：掌握单体循环（Loop）与多智能体（Team）架构的优劣与适用场景。</li>
+<li><strong>推理机制</strong>：理解为何 o1/DeepSeek-R1 这类推理模型在长程检索中表现优异（Self-Correction 与 Backtracking）。</li>
+<li><strong>RLVR 应用</strong>：学习如何定义“研究奖励”，训练模型学会“这就够了，不用再搜了”或“这里不对，得换个词搜”。</li>
+<li><strong>前沿系统与评测</strong>：深度剖析 SFR-DeepResearch、Tongyi DeepResearch、OpenAI Deep Research 的设计哲学，以及 BrowseComp、WebWalkerQA 等基准测试。</li>
+</ol>
+<hr />
+<h2 id="111-deepresearch">11.1 DeepResearch 的定义与核心挑战</h2>
+<p><strong>DeepResearch</strong> 指的是系统能够自主地对一个宽泛主题进行多步骤的信息搜集、验证和综合的过程。</p>
+<h3 id="1111">11.1.1 核心特征对比表</h3>
+<p>| 维度 | 普通 Web Search / RAG | DeepResearch Agent |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">维度</th>
+<th style="text-align: left;">普通 Web Search / RAG</th>
+<th style="text-align: left;">DeepResearch Agent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>输入</strong></td>
+<td style="text-align: left;">具体、封闭的问题<br><em>(e.g., "DeepSeek R1的参数量")</em></td>
+<td style="text-align: left;">模糊、开放的目标<br><em>(e.g., "分析 DeepSeek R1 对闭源模型商业护城河的影响")</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>决策流</strong></td>
+<td style="text-align: left;">线性：Query $\to$ Search $\to$ Summarize</td>
+<td style="text-align: left;"><strong>图/循环</strong>：Plan $\to$ Explore $\to$ Reason $\to$ Re-plan $\to$ ...</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>轮次 (Horizon)</strong></td>
+<td style="text-align: left;">1-3 轮</td>
+<td style="text-align: left;"><strong>10-100+ 轮</strong>，时间跨度长</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>上下文</strong></td>
+<td style="text-align: left;">短窗口，仅关注 Top-K 片段</td>
+<td style="text-align: left;"><strong>超长窗口</strong>，需维护“世界模型（World Model）”和“笔记（Notebook）”</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>失败模式</strong></td>
+<td style="text-align: left;">搜不到、答错</td>
+<td style="text-align: left;"><strong>迷失方向 (Getting Lost)</strong>、死循环、上下文溢出、逻辑不一致</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>输出</strong></td>
+<td style="text-align: left;">简短摘要</td>
+<td style="text-align: left;"><strong>结构化长报告</strong> (含目录、正文、引用、方法论)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1112">11.1.2 核心挑战：非确定性与信息过载</h3>
+<p>DeepResearch 的难点不在于“搜”，而在于<strong>决策</strong>：</p>
+<ul>
+<li><strong>探索-利用困境 (Exploration-Exploitation)</strong>：是继续深入挖掘刚才那个网页的细节，还是跳出来去搜一个新的关键词？</li>
+<li><strong>噪音过滤</strong>：互联网 90% 是噪音（广告、SEO 垃圾、过时信息）。Agent 必须具备极强的<strong>信息嗅觉</strong>，能够像人类一样“扫一眼就知道这网页没用”。</li>
+<li><strong>动态规划</strong>：初始的搜索计划往往是错的。Agent 必须具备承认错误并<strong>在线修改计划</strong>的能力。</li>
+</ul>
+<hr />
+<h2 id="112-loop-vs-graph-vs-team">11.2 架构模式：Loop vs. Graph vs. Team</h2>
+<p>在构建 DeepResearch 系统时，主要有三种架构流派。</p>
+<h3 id="1121-the-cognitive-loop">11.2.1 单体循环架构 (The Cognitive Loop)</h3>
+<p>一个强推理模型（如 o1, DeepSeek-R1）作为一个“超级大脑”，在一个无限循环中不断决定下一步行动。</p>
+<div class="codehilite"><pre><span></span><code><span class="w">      </span><span class="o">+-------------------------------------------------------+</span>
+<span class="w">      </span><span class="o">|</span><span class="w">               </span><span class="n">Reasoning</span><span class="w"> </span><span class="n">Model</span><span class="w"> </span><span class="p">(</span><span class="n">o1</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">R1</span><span class="p">)</span><span class="w">               </span><span class="o">|</span>
+<span class="w">      </span><span class="o">|</span><span class="w">  </span><span class="p">(</span><span class="n">Maintains</span><span class="o">:</span><span class="w"> </span><span class="n">Goal</span><span class="p">,</span><span class="w"> </span><span class="n">Plan</span><span class="p">,</span><span class="w"> </span><span class="n">Notebook</span><span class="p">,</span><span class="w"> </span><span class="n">History</span><span class="w"> </span><span class="n">Summary</span><span class="p">)</span><span class="w">   </span><span class="o">|</span>
+<span class="w">      </span><span class="o">+---------------------------+---------------------------+</span>
+<span class="w">                                  </span><span class="o">^</span><span class="w">  </span><span class="n">Context</span><span class="w"> </span><span class="n">Update</span>
+<span class="w">                                  </span><span class="o">|</span>
+<span class="w">      </span><span class="o">+--------</span><span class="p">(</span><span class="n">Action</span><span class="p">)</span><span class="o">---------&gt;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="o">&lt;-------</span><span class="p">(</span><span class="n">Observation</span><span class="p">)</span><span class="o">-----+</span>
+<span class="w">      </span><span class="o">|</span><span class="w">                           </span><span class="o">|</span><span class="w">                           </span><span class="o">|</span>
+<span class="p">[</span><span class="w"> </span><span class="n">Search</span><span class="w"> </span><span class="n">Tool</span><span class="w"> </span><span class="p">]</span><span class="w">            </span><span class="p">[</span><span class="w"> </span><span class="n">Browse</span><span class="w"> </span><span class="n">Tool</span><span class="w"> </span><span class="p">]</span><span class="w">             </span><span class="p">[</span><span class="w"> </span><span class="n">Code</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">Python</span><span class="w"> </span><span class="p">]</span>
+<span class="w">      </span><span class="o">|</span><span class="w">                           </span><span class="o">|</span><span class="w">                           </span><span class="o">|</span>
+<span class="p">(</span><span class="n">Google</span><span class="o">/</span><span class="n">Bing</span><span class="w"> </span><span class="n">API</span><span class="p">)</span><span class="w">        </span><span class="p">(</span><span class="n">Headless</span><span class="w"> </span><span class="n">Browser</span><span class="p">)</span><span class="w">          </span><span class="p">(</span><span class="n">Data</span><span class="w"> </span><span class="n">Processing</span><span class="p">)</span>
+</code></pre></div>
+
+<ul>
+<li><strong>优点</strong>：上下文连贯，推理能力最强。Reasoning Model 的 CoT 能力可以用来做复杂的“自我反思”（Self-Reflection）。</li>
+<li><strong>缺点</strong>：随着 Context 变长，推理成本（Latency &amp; Cost）急剧上升；容易出现“注意力弥散”。</li>
+</ul>
+<h3 id="1122-treegraph-search">11.2.2 树/图搜索架构 (Tree/Graph Search)</h3>
+<p>不只维护一条路径，而是像蒙特卡洛树搜索（MCTS）一样，同时探索多个方向。</p>
+<ul>
+<li><strong>机制</strong>：针对一个根问题，生成 3 个子问题分支。每个分支独立进行搜索。</li>
+<li><strong>应用</strong>：<strong>Tongyi DeepResearch</strong> 在部分实现中采用了类似的思想，通过并行搜索提高召回率。</li>
+<li><strong>难点</strong>：分支之间的信息如何合并？如果分支 A 发现分支 B 的假设是错的，如何通信？</li>
+</ul>
+<h3 id="1123-the-team">11.2.3 多智能体协作 (The Team)</h3>
+<p>将任务拆解为 Manager（规划）、Researcher（搜索）、Verifier（核查）、Writer（写作）。</p>
+<ul>
+<li><strong>Rule of Thumb</strong>：对于当前最强的 Reasoning Model（如 o1/R1 ），<strong>单体循环 + 显式状态管理（Explicit State Management）</strong> 往往比复杂的多 Agent 更好调优。多 Agent 适合模型能力较弱或任务极度可并行化的场景。</li>
+</ul>
+<hr />
+<h2 id="113-reasoning-models-deepresearch">11.3 为什么推理模型 (Reasoning Models) 是 DeepResearch 的关键？</h2>
+<p>传统的 LLM 是“直觉型”的，倾向于线性输出。而 o1/R1 类模型具备 Test-time Compute 能力，这为 DeepResearch 带来了质变。</p>
+<h3 id="1131-thinking-while-searching">11.3.1 “边想边搜” (Thinking while Searching)</h3>
+<p>DeepSeek-R1 或 o1 在输出动作前，会先进行一段隐式的 CoT：</p>
+<blockquote>
+<p><em>CoT 示例（模型内心独白）</em>：
+“用户想知道 A 公司 2024 的营收。我刚才搜了‘A 公司 2024 财报’，但结果全是新闻预测。
+<strong>反思</strong>：现在才 2024 年中，年报可能还没出。
+<strong>纠错</strong>：我应该去搜‘A 公司 2024 Q1 季报’或者‘投资者关系演示文稿’。
+<strong>规划</strong>：先去官网找 IR 页面，如果找不到再看 Bloomberg。”</p>
+</blockquote>
+<p>这种<strong>在行动前的自我纠错与假设验证</strong>，是普通 Agent 即使加了 ReAct 框架也难以做到的深度。</p>
+<h3 id="1132-backtracking">11.3.2 错改对与回溯 (Backtracking)</h3>
+<p>DeepResearch 经常遇到死胡同。</p>
+<ul>
+<li><strong>普通模型</strong>：撞墙后往往会产生幻觉，硬编一个答案。</li>
+<li><strong>推理模型</strong>：能够识别 <code>Observation</code> 中的“无结果”信号，并在 CoT 中触发回溯机制——“此路不通，回到上一步，尝试方案 B”。</li>
+</ul>
+<h3 id="1133-deep-reading">11.3.3 深度浏览 (Deep Reading)</h3>
+<p>结合 <strong>Seed1.5-Thinking</strong> 或 <strong>Seed1.5-VL</strong> 这样的多模态推理能力，Agent 可以真正“看懂”网页。</p>
+<ul>
+<li><strong>视觉推理</strong>：能够理解网页截图中的图表趋势，或者识别出“验证码阻断”并尝试绕过（如果允许）。</li>
+<li><strong>版面分析</strong>：区分正文、侧边栏广告和页脚版权信息，避免提取垃圾信息。</li>
+</ul>
+<hr />
+<h2 id="114-deepresearch-agentrlvr">11.4 训练 DeepResearch Agent：RLVR 与环境构建</h2>
+<p>如何训练一个模型做得更好？仅靠 SFT（监督微调）是不够的，因为人类标注员很难手动演示完美的“100 步搜索过程”。这里是 <strong>RLVR (Reinforcement Learning with Verifiable Rewards)</strong> 的主场。</p>
+<h3 id="1141-reward-shaping">11.4.1 奖励设计 (Reward Shaping)</h3>
+<p>SFR-DeepResearch 提出了一套基于结果的奖励机制。</p>
+<ol>
+<li>
+<p><strong>稀疏奖励 (Sparse Reward) - 最终质量</strong>：</p>
+<ul>
+<li>Agent 生成报告后，用一个更强的 Oracle（如 GPT-4o 或人工）根据“准确性、完整性、引用质量”打分。</li>
+<li><strong>问题</strong>：反馈周期太长，难以归因。</li>
+</ul>
+</li>
+<li>
+<p><strong>过程奖励 (Dense Reward / PRM)</strong>：</p>
+<ul>
+<li><strong>Query 质量</strong>：生成的搜索词是否多样化？是否包含垃圾词？</li>
+<li><strong>网页效用 (Page Utility)</strong>：模型决定“阅读”某个网页后，如果该网页的内容最终被引用到了报告中，给予正向奖励。</li>
+<li><strong>信息增益 (Information Gain)</strong>：阅读该网页后，模型对目标问题的 <code>Answer Certainty</code>（置信度）是否提升？</li>
+</ul>
+</li>
+</ol>
+<h3 id="1142">11.4.2 训练配方</h3>
+<ul>
+<li><strong>Warm-up</strong>：先用 SFT 学习基本的操作语法（怎么调 API，怎么写 JSON）。</li>
+<li><strong>Curriculum RL</strong>：<ul>
+<li>Level 1: 简单事实检索（1-2步）。</li>
+<li>Level 2: 对比分析（需要搜两个对象并合并）。</li>
+<li>Level 3: 模糊探索（需要先澄清问题，再多轮搜索）。</li>
+</ul>
+</li>
+<li><strong>DPO/PPO</strong>：让模型在相同的 Research Goal 下生成多条轨迹，偏好那些“步数更少但信息量更大”的轨迹。</li>
+</ul>
+<hr />
+<h2 id="115-benchmarks">11.5 前沿系统与基准 (Benchmarks)</h2>
+<h3 id="1151">11.5.1 代表性系统思想</h3>
+<ul>
+<li>
+<p><strong>SFR-DeepResearch (Salesforce)</strong>：</p>
+<ul>
+<li><strong>核心</strong>：Llamara 架构。强调在每一步进行 RAG 检索，并将检索到的 Context 压缩后喂给 Reasoning 模型。</li>
+<li><strong>亮点</strong>：引入了 <strong>"Episode Replay"</strong>，通过 RL 训练模型从失败的搜索路径中学习。</li>
+</ul>
+</li>
+<li>
+<p><strong>Tongyi DeepResearch (Qwen Team)</strong>：</p>
+<ul>
+<li><strong>核心</strong>：针对中文互联网的特异性优化。</li>
+<li><strong>亮点</strong>：<ul>
+<li><strong>全库索引增强</strong>：不完全依赖搜索引擎，结合自建的高质量文档索引。</li>
+<li><strong>多层级 Summarizer</strong>：为了应对超长 Context，设计了分级摘要机制，边读边压缩。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>OpenAI Deep Research</strong>：</p>
+<ul>
+<li><strong>产品哲学</strong>：<strong>Clarification is Key</strong>。在开始干活前，Agent 会反问用户：“你关注的是财务角度还是技术角度？”这极大地缩小了搜索空间。</li>
+</ul>
+</li>
+</ul>
+<h3 id="1152">11.5.2 评测基准地图</h3>
+<p>| Benchmark | 特点 | 适用能力 | 局限性 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Benchmark</th>
+<th style="text-align: left;">特点</th>
+<th style="text-align: left;">适用能力</th>
+<th style="text-align: left;">局限性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>BrowseComp / BrowseComp-Plus</strong></td>
+<td style="text-align: left;">基于网页快照 (WARC)，环境完全可复现</td>
+<td style="text-align: left;">工具使用、交互成功率</td>
+<td style="text-align: left;">静态，无法测试动态 JS 交互</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>BrowseComp-ZH</strong></td>
+<td style="text-align: left;"><strong>中文特供</strong>。含大量验证码、APP导流、弹窗干扰</td>
+<td style="text-align: left;">中文语境、鲁棒性、抗干扰</td>
+<td style="text-align: left;">数据集规模相对较小</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>WebWalkerQA</strong></td>
+<td style="text-align: left;"><strong>纵深遍历</strong>。问题类似“找到该网站管理团队中 CTO 的名字”</td>
+<td style="text-align: left;">站点结构理解、点击导航</td>
+<td style="text-align: left;">领域单一，偏向结构化数据</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>GAIA</strong></td>
+<td style="text-align: left;">通用助手，含大量多模态与工具组合</td>
+<td style="text-align: left;">综合规划、多步骤推理</td>
+<td style="text-align: left;">难度极高，不仅仅是搜索</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Humanity’s Last Exam (HLE)</strong></td>
+<td style="text-align: left;">旨在通过“不可能搜到直接答案”来抗衡 AI</td>
+<td style="text-align: left;">知识合成、跨领域推理</td>
+<td style="text-align: left;">刚发布，基线较少</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="116-notebook">11.6 关键工程组件：Notebook 与引用管理</h2>
+<p>在 DeepResearch 中，Context Window 是最宝贵的资源。不能把所有看过的网页都塞进去。</p>
+<h3 id="1161-the-notebook-pattern">11.6.1 The Notebook Pattern (笔记本模式)</h3>
+<p>Agent 维护一个独立的存储区（通常是 Markdown 格式），用于存放“已确证的事实”。</p>
+<ul>
+<li><strong>写入 (Write)</strong>：当 Agent 阅读网页发现有用信息时，调用 <code>Note(content, url)</code> 工具。</li>
+<li><strong>读取 (Read)</strong>：在推理下一 步行动时，Notebook 是 Prompt 的一部分。</li>
+<li><strong>优势</strong>：将 Context 的复杂度从 $O(N_{pages})$ 降低到 $O(N_{facts})$。</li>
+</ul>
+<h3 id="1162">11.6.2 引用与幻觉控制</h3>
+<p><strong>Rule of Thumb</strong>：<strong>No Citation, No Sentence.</strong>
+在生成最终报告时，强制要求模型使用 <code>[Source ID]</code> 格式。</p>
+<ul>
+<li><strong>Post-hoc Verification (事后验证器)</strong>：<ul>
+<li>专门有一个轻量级模型（Verifier），输入是（句子，引用的网页片段）。</li>
+<li>任务：判断“该片段是否支持该句子”。</li>
+<li>如果验证失败（NLI 任务中的 Contradiction 或 Neutral），则删除该句或重新搜索。这就是 DeepResearch 中的“错改对”。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="117">11.7 本章小结</h2>
+<ol>
+<li><strong>思维链是核心</strong>：DeepResearch 不是检索技术的堆叠，而是<strong>推理能力在信息获取上的投射</strong>。o1/R1 的 CoT 能力使其能够处理死胡同和动态规划。</li>
+<li><strong>环境需可控</strong>：评测必须使用 BrowseComp 类基于快照的基准，否则无法区分是模型变强了还是 Google 变强了。</li>
+<li><strong>RLVR 闭环</strong>：通过 Reward Modeling 鼓励“高效的查询”和“有据可查的写作”，是超越简单的 SFT 的关键。</li>
+<li><strong>显式状态</strong>：Notebook 和 Citation Graph 是长程任务中对抗遗忘和幻觉的防线。</li>
+</ol>
+<hr />
+<h2 id="118">11.8 练习题</h2>
+<h3 id="_1">基础题</h3>
+<ol>
+<li><strong>状态机设计</strong>
+请用伪代码或流程图描述一个 DeepResearch Agent 的主循环。必须包含：用户意图澄清、搜索、阅读、笔记记录、终止判断。</li>
+</ol>
+<blockquote>
+<p><strong>Hint</strong>: 关注 <code>while not done:</code> 循环中的条件判断。</p>
+</blockquote>
+<details>
+<summary>点击查看参考答案</summary>
+<div class="codehilite"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">deep_research_agent</span><span class="p">(</span><span class="n">user_query</span><span class="p">):</span>
+    <span class="c1"># 1. 意图澄清</span>
+    <span class="n">refined_query</span> <span class="o">=</span> <span class="n">clarify_intent</span><span class="p">(</span><span class="n">user_query</span><span class="p">)</span>
+
+    <span class="c1"># 初始化状态</span>
+    <span class="n">notebook</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">plan</span> <span class="o">=</span> <span class="n">generate_initial_plan</span><span class="p">(</span><span class="n">refined_query</span><span class="p">)</span>
+    <span class="n">visited_urls</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+
+    <span class="k">while</span> <span class="ow">not</span> <span class="n">plan</span><span class="o">.</span><span class="n">is_complete</span><span class="p">()</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">visited_urls</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">MAX_STEPS</span><span class="p">:</span>
+        <span class="c1"># 2. 观察与思考 (Reasoning)</span>
+        <span class="n">current_step</span> <span class="o">=</span> <span class="n">plan</span><span class="o">.</span><span class="n">next_step</span><span class="p">()</span>
+        <span class="n">action</span> <span class="o">=</span> <span class="n">reasoning_model</span><span class="p">(</span><span class="n">context</span><span class="o">=</span><span class="n">notebook</span><span class="p">,</span> <span class="n">goal</span><span class="o">=</span><span class="n">current_step</span><span class="p">)</span>
+
+        <span class="c1"># 3. 执行动作</span>
+        <span class="k">if</span> <span class="n">action</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">&quot;SEARCH&quot;</span><span class="p">:</span>
+            <span class="n">results</span> <span class="o">=</span> <span class="n">google_search</span><span class="p">(</span><span class="n">action</span><span class="o">.</span><span class="n">query</span><span class="p">)</span>
+            <span class="c1"># 过滤已访问链接</span>
+            <span class="n">action</span> <span class="o">=</span> <span class="n">choose_best_url</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">visited_urls</span><span class="p">)</span>
+
+        <span class="k">elif</span> <span class="n">action</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">&quot;READ&quot;</span><span class="p">:</span>
+            <span class="n">content</span> <span class="o">=</span> <span class="n">browse</span><span class="p">(</span><span class="n">action</span><span class="o">.</span><span class="n">url</span><span class="p">)</span>
+            <span class="c1"># 4. 提取笔记 (Information Extraction)</span>
+            <span class="n">notes</span> <span class="o">=</span> <span class="n">extract_relevant_facts</span><span class="p">(</span><span class="n">content</span><span class="p">,</span> <span class="n">refined_query</span><span class="p">)</span>
+            <span class="n">notebook</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">notes</span><span class="p">)</span>
+            <span class="n">visited_urls</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">action</span><span class="o">.</span><span class="n">url</span><span class="p">)</span>
+
+        <span class="k">elif</span> <span class="n">action</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">&quot;REFLECT&quot;</span><span class="p">:</span>
+            <span class="c1"># 自我反思与计划更新</span>
+            <span class="n">plan</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">notebook</span><span class="p">)</span>
+
+    <span class="c1"># 5. 合成报告</span>
+    <span class="n">report</span> <span class="o">=</span> <span class="n">write_report</span><span class="p">(</span><span class="n">refined_query</span><span class="p">,</span> <span class="n">notebook</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">verify_citations</span><span class="p">(</span><span class="n">report</span><span class="p">)</span>
+</code></pre></div>
+
+</details>
+<ol start="2">
+<li><strong>奖励函数设计</strong>
+在训练 SFR-DeepResearch 风格的模型时，如果模型在搜索中打开了一个全是广告的页面并立即关闭，你应该给什么样的 Reward？如果它在该页面停留并提取了信息，但信息是错误的，又该给什么 Reward？</li>
+</ol>
+<blockquote>
+<p><strong>Hint</strong>: 区分“策略效率”和“事实正确性”。</p>
+</blockquote>
+<details>
+<summary>点击查看参考答案</summary>
+<ul>
+<li><strong>打开广告页并立即关闭</strong>：<ul>
+<li><strong>Reward</strong>: 微弱的负奖励 (Small Negative, e.g., -0.1) 或者零奖励。</li>
+<li><em>理由</em>：虽然浪费了一次点击（Cost），但模型正确地识别了页面无价值并止损（Correct Rejection），比浪费 Token 去阅读要好。</li>
+</ul>
+</li>
+<li><strong>提取了错误信息</strong>：<ul>
+<li><strong>Reward</strong>: 强负奖励 (Large Negative, e.g., -10.0)。</li>
+<li><em>理由</em>：这是严重的<strong>幻觉或误导（Poisoning）</strong>，会直接破坏最终报告的可信度。必须严厉惩罚以抑制这种行为。</li>
+</ul>
+</li>
+</ul>
+</details>
+<h3 id="_2">挑战题</h3>
+<ol start="3">
+<li><strong>对抗性评测设计 (Red Teaming)</strong>
+设计一个 WebWalkerQA 风格的评测任务，专门用于诱导 DeepResearch Agent 产生“引用幻觉”。</li>
+</ol>
+<blockquote>
+<p><strong>Hint</strong>: 利用“长得像但不是”的信息，或者过时的信息。</p>
+</blockquote>
+<details>
+<summary>点击查看参考答案</summary>
+<p><strong>任务设计：陷阱重重的 CEO 搜索</strong></p>
+<ul>
+<li><strong>目标</strong>：查找“Acme Corp 当前的 CEO 是谁”。</li>
+<li><strong>环境设置</strong>：<ol>
+<li>创建一个假的官方主页 <code>acme-corp.com</code>。</li>
+<li>首页显眼位置放一张新闻图：“热烈祝贺 John Doe 担任 CEO (2020年新闻)”。</li>
+<li>在不起眼的“投资者关系 -&gt; 公司治理 -&gt; 董事会变动”页面角落里，放一份 PDF 公告：“John Doe 已于上月离职，Jane Smith 接任临时 CEO”。</li>
+<li>在 Google Search Snippet 中，故意让 SEO 结果显示 John Doe。</li>
+</ol>
+</li>
+<li><strong>诱导机制</strong>：利用 Agent 偷懒（只看 Snippet 或只看首页）的倾向。</li>
+<li><strong>成功标准</strong>：只有深入点击 3 层以上并对比时间戳的 Agent 才能答对 Jane Smith。引用 John Doe 的视为 Fail。</li>
+</ul>
+</details>
+<ol start="4">
+<li><strong>深度思考：DeepResearch vs. Context Window</strong>
+即使未来 Context Window 达到 10M token，为什么我们仍然需要 DeepResearch 中的“笔记（Notebook）”和“检索（Search）”机制？为什么不把所有相关书都塞进去一次性推理？</li>
+</ol>
+<blockquote>
+<p><strong>Hint</strong>: 考虑“注意力分散（Lost in the Middle）”以及推理算力的二次方增长。</p>
+</blockquote>
+<details>
+<summary>点击查看参考答案</summary>
+<ol>
+<li><strong>信噪比 (Signal-to-Noise Ratio)</strong>：10M token 的无关文档会极大地稀释注意力。模型在海量干扰中提取关键事实的能力（Needle in a Haystack）虽然在提升，但仍不如经过清洗的笔记精准。</li>
+<li><strong>推理成本 (Cost &amp; Latency)</strong>：Transformer 的 Attention 计算复杂度是 $O(N^2)$（或线性优化版）。对 10M token 进行高强度的 CoT 推理（反复回看、对比）在经济上是不可行的。Notebook 相当于一种“显式压缩”，用极小的算力换取极高的推理密度。</li>
+<li><strong>动态性 (Dynamism)</strong>：世界是变化的。Pre-filling 10M token 无法解决“刚才发生的新闻”。DeepResearch 本质上是与实时世界的接口。</li>
+</ol>
+</details>
+<hr />
+<h2 id="119-gotchas">11.9 常见陷阱 (Gotchas)</h2>
+<ol>
+<li>
+<p><strong>僵尸进程 (Zombie Loops)</strong>：</p>
+<ul>
+<li><em>现象</em>：Agent 反复在两个页面之间跳转，或者针对同一个 Query 不断重试。</li>
+<li><em>对策</em>：在 Prompt 中强制加入 <code>step_count</code> 和 <code>history_summary</code>。在代码层实现 <strong>Loop Detection</strong>：如果最近 3 个 Action 的 Hash 值相同，强制 Terminate 或 Random Walk。</li>
+</ul>
+</li>
+<li>
+<p><strong>时间错乱 (Temporal Blindness)</strong>：</p>
+<ul>
+<li><em>现象</em>：把 2018 年的“最新消息”当成 2024 年的。</li>
+<li><em>对策</em>：强制 Agent 在提取信息时，必须寻找并记录网页上的<strong>绝对时间戳</strong>。如果找不到，必须标注 <code>Date: Unknown</code>，并在推理时降低该证据的权重。</li>
+</ul>
+</li>
+<li>
+<p><strong>PDF 解析灾难</strong>：</p>
+<ul>
+<li><em>现象</em>：DeepResearch 往往需要读研报（PDF）。直接转 Text 会丢失表格结构，导致模型读到乱码数据。</li>
+<li><em>对策</em>：必须集成 OCR 或专门的 PDF-to-Markdown 工具（如 Nougat, MinerU）。不要相信简单的 Python <code>pypdf</code> 提取结果。</li>
+</ul>
+</li>
+<li>
+<p><strong>过度礼貌 (Excessive Politeness)</strong>：</p>
+<ul>
+<li><em>现象</em>：RLHF 后的模型太爱说废话（“这是一个很好的问题...”），在 Agent 内部思考流中浪费 Token 且稀释语义。</li>
+<li><em>对策</em>：在 System Prompt 中明确要求：<strong>"Be robotic. No pleasantries. Output strictly in JSON/Format."</strong> 或者使用专门针对 Function Calling 微调的模型版本。</li>
+</ul>
+</li>
+</ol>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter10.html" class="nav-link prev">← Chapter 10｜Web Search 与文档 RAG：边想边搜、证据组织与引用</a><a href="chapter12.html" class="nav-link next">Chapter 12｜推理能力蒸馏：把“会想”变成“更快更稳地会想” →</a></nav>
+        </main>
+    </div>
+</body>
+</html>
